@@ -1043,25 +1043,30 @@ body.cinema #voyage #reel{background:linear-gradient(0deg,#030818e8,transparent 
  #movePet{margin-left:8px}
 }
 
-body #tools .toolSet{display:grid;gap:0}
-body #tools .toolGroup{display:grid;grid-template-columns:minmax(170px,24%) 1fr;align-items:start;gap:20px;padding:25px 0;border-top:1px solid #dfdaff40}
-body #tools .toolGroup h3{font:400 clamp(18px,1.6vw,28px)/1.2 Georgia,serif;letter-spacing:-.018em;color:#ffec9d;text-shadow:0 1px 10px #060912}
-body #tools .tools-grid{display:flex;align-items:center;gap:19px 28px;flex-wrap:wrap}
-body #tools a.tool{display:inline-flex;align-items:center;flex-direction:row;gap:9px;text-decoration:none;padding:0;line-height:1.3;color:#fff}
-body #tools .tool-icon{display:grid;place-items:center;border-radius:7px;overflow:hidden;width:29px;height:29px;flex-shrink:0;background:#fff;box-shadow:0 1px 8px #0005}
+body #tools .toolSet{container-type:inline-size}
+body #tools .toolGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;padding:19px 0;border-top:1px solid #dfdaff40}
+body #tools .toolGroup h3{font:400 clamp(18px,1.55vw,25px)/1.22 Georgia,serif;letter-spacing:-.018em;color:#ffec9d;text-shadow:0 1px 10px #060912}
+body #tools .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+body #tools a.tool{display:flex;align-items:center;flex-direction:row;gap:8px;min-height:44px;padding:3px 0;line-height:1.3;text-align:left;color:#fff;text-decoration:none;border-radius:7px}
+body #tools .tool-icon{display:grid;place-items:center;border-radius:7px;overflow:hidden;width:28px;height:28px;flex:none;background:#fff;box-shadow:0 1px 8px #0005}
 body #tools .tool-icon img{width:22px;height:22px;object-fit:contain}
-body #tools .tool-name{color:inherit;font:400 16px/1.3 Arial;text-shadow:0 2px 8px #000}
-body #tools .tool:hover{color:#fff59d}
-body #tools .tool-fallback{font:700 12px Arial;color:#141938;place-items:center}
-@media(max-width:900px){
- body #tools .toolGroup{grid-template-columns:1fr;gap:15px;padding:21px 0}
- body #tools .tools-grid{gap:15px 22px}
+body #tools .tool-name{color:inherit;font:400 14px/1.3 Arial,sans-serif;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
+body #tools a.tool:is(:focus-visible,:hover){color:#fff59d}
+body #tools a.tool{scroll-margin-block:90px}
+body #tools a.tool:focus-visible{outline:2px solid #ffe665;outline-offset:3px}
+body:has(#trail a.here[href="#tools"], #tools:focus-within)>.sound{background:#050c1bf5;box-shadow:0 1px 12px #01051175}
+@container (min-width:505px){
+ body #tools .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+ body #tools .toolGroup:last-child .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  body #tools .tool-name{font-size:15px}
 }
-@media(max-width:545px){
- body #tools .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
- body #tools .tool-icon{width:25px;height:25px}
- body #tools .tool-name{font-size:14px}
+@container (min-width:680px){
+ body #tools .toolGroup{grid-template-columns:22% minmax(0,1fr);gap:18px;padding:17px 0}
+ body #tools .toolGroup h3{padding-top:9px}
+ body #tools .tool-name{font-size:clamp(15px,2cqi,16px)}
+}
+@container (max-width:260px){
+ body #tools .tools-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 body #skills .skills-panel{display:block!important;opacity:1!important;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
@@ -2704,133 +2709,123 @@ $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot
 <section id="tools" class="coastChapter">
  <div class="wrap">
  <div class="sec-head"><span class="idx">08</span><h2>Tools</h2></div>
- <div class="toolSet"><div class="toolGroup"><h3>3D & game development</h3><div class="tools-grid"><a class="tool" href="https://blender.org" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=blender.org&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Bl</span>
-          </span>
-          <span class="tool-name">Blender</span>
-        </a><a class="tool" href="https://roblox.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=roblox.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Rb</span>
-          </span>
-          <span class="tool-name">Roblox Studio</span>
-        </a><a class="tool" href="https://threejs.org" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=threejs.org&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">3D</span>
-          </span>
-          <span class="tool-name">Three.js</span>
-        </a><a class="tool" href="https://tripo3d.ai" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=tripo3d.ai&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Tr</span>
-          </span>
-          <span class="tool-name">Tripo AI</span>
-        </a></div></div><div class="toolGroup"><h3>Production & design</h3><div class="tools-grid"><a class="tool" href="https://studio.youtube.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=studio.youtube.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">YT</span>
-          </span>
-          <span class="tool-name">YouTube Studio</span>
-        </a><a class="tool" href="https://capcut.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=capcut.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Cc</span>
-          </span>
-          <span class="tool-name">CapCut</span>
-        </a><a class="tool" href="https://canva.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Cv</span>
-          </span>
-          <span class="tool-name">Canva</span>
-        </a><a class="tool" href="https://ffmpeg.org" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=ffmpeg.org&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">FF</span>
-          </span>
-          <span class="tool-name">FFmpeg</span>
-        </a><a class="tool" href="https://tiktok.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Tt</span>
-          </span>
-          <span class="tool-name">TikTok</span>
-        </a></div></div><div class="toolGroup"><h3>Operations</h3><div class="tools-grid"><a class="tool" href="https://asana.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=asana.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">As</span>
-          </span>
-          <span class="tool-name">Asana</span>
-        </a><a class="tool" href="https://notion.so" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=notion.so&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">No</span>
-          </span>
-          <span class="tool-name">Notion</span>
-        </a><a class="tool" href="https://discord.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=discord.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Dc</span>
-          </span>
-          <span class="tool-name">Discord</span>
-        </a><a class="tool" href="https://wps.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=wps.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">WP</span>
-          </span>
-          <span class="tool-name">WPS Office</span>
-        </a><a class="tool" href="https://adspower.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=adspower.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Ap</span>
-          </span>
-          <span class="tool-name">AdsPower</span>
-        </a></div></div><div class="toolGroup"><h3>AI & development</h3><div class="tools-grid"><a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">GP</span>
-          </span>
-          <span class="tool-name">ChatGPT</span>
-        </a><a class="tool" href="https://chatgpt.com/codex" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=chatgpt.com/codex&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Cx</span>
-          </span>
-          <span class="tool-name">Codex</span>
-        </a><a class="tool" href="https://claude.ai" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Cl</span>
-          </span>
-          <span class="tool-name">Claude</span>
-        </a><a class="tool" href="https://grok.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=grok.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Gk</span>
-          </span>
-          <span class="tool-name">Grok</span>
-        </a><a class="tool" href="https://github.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=github.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Gh</span>
-          </span>
-          <span class="tool-name">GitHub</span>
-        </a><a class="tool" href="https://supabase.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=supabase.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Sb</span>
-          </span>
-          <span class="tool-name">Supabase</span>
-        </a><a class="tool" href="https://hostinger.com" target="_blank" rel="noopener">
-          <span class="tool-icon">
-            <img src="https://www.google.com/s2/favicons?domain=hostinger.com&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
-            <span class="tool-fallback">Ho</span>
-          </span>
-          <span class="tool-name">Hostinger</span>
-        </a></div></div></div></div>
+ <div class="toolSet">
+<!-- Tools artwork
+Product names and logos belong to their respective owners.
+Devicon (https://devicon.dev) and Lobe Icons (https://github.com/lobehub/lobe-icons)
+Simple Icons (https://simpleicons.org) for FFmpeg, ElevenLabs and YouTube Studio.
+Luau from luau.org, other app favicons from their respective sites via Google.
+Roblox Studio, Office and Power Automate via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Roblox_Studio_icon_2025.svg
+https://commons.wikimedia.org/wiki/File:Microsoft_Office_logo_(2013%E2%80%932019).svg
+https://commons.wikimedia.org/wiki/File:Microsoft_Power_Automate.svg
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+  <div class="toolGroup"><h3>3D &amp; games</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://blender.org" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/blender.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Blender</span></a>
+      <a class="tool" href="https://create.roblox.com/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/robloxstudio.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Roblox Studio</span></a>
+      <a class="tool" href="https://threejs.org" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/threejs.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Three.js</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>Design &amp; media</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://www.figma.com/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/figma.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Figma</span></a>
+      <a class="tool" href="https://canva.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/canva.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Canva</span></a>
+      <a class="tool" href="https://capcut.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/capcut.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">CapCut</span></a>
+      <a class="tool" href="https://studio.youtube.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/youtubestudio.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">YouTube Studio</span></a>
+      <a class="tool" href="https://ffmpeg.org" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/ffmpeg.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">FFmpeg</span></a>
+      <a class="tool" href="https://tiktok.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/tiktok.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">TikTok</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>Programming</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://www.python.org/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/python.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Python</span></a>
+      <a class="tool" href="https://www.java.com/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/java.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Java</span></a>
+      <a class="tool" href="https://luau.org/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/luau.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Luau</span></a>
+      <a class="tool" href="https://react.dev/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/react.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">React</span></a>
+      <a class="tool" href="https://nodejs.org/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/nodejs.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Node.js</span></a>
+      <a class="tool" href="https://www.electronjs.org/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/electron.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Electron</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>Development</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://git-scm.com/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/git.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Git</span></a>
+      <a class="tool" href="https://github.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/github.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">GitHub</span></a>
+      <a class="tool" href="https://chatgpt.com/codex" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/codex.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Codex</span></a>
+      <a class="tool" href="https://antigravity.google/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/googleantigravity.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Google Antigravity</span></a>
+      <a class="tool" href="https://supabase.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/supabase.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Supabase</span></a>
+      <a class="tool" href="https://hostinger.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/hostinger.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Hostinger</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>AI tools</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/chatgpt.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">ChatGPT</span></a>
+      <a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/claude.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Claude</span></a>
+      <a class="tool" href="https://grok.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/grok.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Grok</span></a>
+      <a class="tool" href="https://elevenlabs.io/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/elevenlabs.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">ElevenLabs</span></a>
+      <a class="tool" href="https://higgsfield.ai/" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/higgsfield.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Higgsfield</span></a>
+      <a class="tool" href="https://tripo3d.ai" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/tripoai.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Tripo AI</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>Collaboration</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://asana.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/asana.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Asana</span></a>
+      <a class="tool" href="https://notion.so" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/notion.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Notion</span></a>
+      <a class="tool" href="https://discord.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/discord.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Discord</span></a>
+    </div>
+  </div>
+  <div class="toolGroup"><h3>Office &amp; automation</h3>
+    <div class="tools-grid">
+      <a class="tool" href="https://www.microsoft.com/microsoft-365/microsoft-office" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/microsoftoffice.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Microsoft Office</span></a>
+      <a class="tool" href="https://wps.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/wpsoffice.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">WPS Office</span></a>
+      <a class="tool" href="https://www.microsoft.com/en-us/power-platform/products/power-automate" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/powerautomate.svg" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">Power Automate</span></a>
+      <a class="tool" href="https://adspower.com" target="_blank" rel="noopener"><span class="tool-icon"><img src="./assets/tools/adspower.png" alt="" width="22" height="22" loading="lazy"></span><span class="tool-name">AdsPower</span></a>
+    </div>
+  </div>
+ </div>
+ </div>
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
