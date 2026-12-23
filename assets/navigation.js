@@ -19,11 +19,8 @@ try{
  if(sessionStorage.getItem('coast.recover')==='1'){reduceMotion=true;sessionStorage.removeItem('coast.recover')}
 }catch{}
 if(!reduceMotion)try{model=lighthouse()}catch(error){console.warn('Using static coast',error)}
- intro.querySelector('.available').textContent='Mariah Fiby Clado   /   Portfolio'
- intro.querySelector('h1').innerHTML='I build worlds<br>people <em>return to.</em>'
- intro.querySelector('.roles').textContent='I work in sales and operations, and build games with my partner at STS Studio.'
 if(!model){
- document.body.classList.add('stillMode')
+ window.showCoastStill()
  const ids=['projects','casestudy','services','about','skills','tools','work']
  ids.forEach((name,index)=>{const num=q('#'+name+' .idx');if(num)num.textContent=String(index+3).padStart(2,'0')})
 }else{
@@ -38,8 +35,8 @@ let voyage,shore=q('#shore'),reel,flare,progress=0,dirty=true,base=q('.base'),ma
 const clamp=v=>Math.min(1,Math.max(0,v))
 function smooth(a,b,v){let k=clamp((v-a)/(b-a));return k*k*(3-2*k)}
 if(model){
- voyage=document.createElement('div');voyage.id='voyage';shore.before(voyage);voyage.append(shore)
- document.body.classList.add('cinema')
+ voyage=q('.flightPath');voyage.id='voyage'
+ document.body.classList.remove('stillMode');document.body.classList.add('cinema')
  base.insertAdjacentHTML('afterbegin','<div id="chapters"><a href="#voyage" aria-label="01 Introduction">01</a><a href="#stats" aria-label="02 Sales and studio">02</a><a href="#projects" aria-label="03 Work">03</a><a href="#casestudy" aria-label="04 Case studies">04</a></div>')
  shore.insertAdjacentHTML('beforeend','<aside id="passage" aria-hidden="true"><small>02 &nbsp; / &nbsp; Sales &amp; studio</small><strong>From conversations<br>to communities.</strong><div><span>$379K<small>Attributed sales</small></span><span>4,000+<small>Discord members</small></span></div></aside><div id="rightNote">Philippines &nbsp; / &nbsp; <time id="localTime"></time></div>')
  document.body.prepend(model.gl)
@@ -80,6 +77,7 @@ function scrollScene(){
  track=clamp((scrollY-bottom)/Math.max(1,document.documentElement.scrollHeight-innerHeight-bottom))
 }
 scrollScene();addEventListener('scroll',scrollScene,{passive:true})
+let firstFrame=true
 function draw(t){
  requestAnimationFrame(draw)
  if(!model||document.hidden)return
@@ -96,6 +94,10 @@ function draw(t){
  if(Math.abs(slideTo-station)<.001)station=slideTo
  if(Math.round(station)!==i){i=Math.round(station);updateGallery()}
  model.render(canvas.width,canvas.height,p,t*.001,X,Y,travel,station)
+ if(firstFrame){
+  firstFrame=false
+  document.body.classList.remove('starting','jump')
+ }
  mast.classList.toggle('flight',p>.011&&p<.97)
  reel.inert=p<.95
  intro.inert=base.inert=p>.14;wingLink.hidden=p>.018
@@ -106,7 +108,7 @@ function draw(t){
  q('#passage').style.opacity=smooth(.155,.193,p)*(1-smooth(.27,.324,p));q('#passage').style.transform='translateY('+(p-.22)*-60+'px)';q('#rightNote').style.opacity=base.style.opacity=intro.style.opacity=1-hide
  shore.style.setProperty('--veil',1-hide)
 }
-if(!reduceMotion)requestAnimationFrame(draw)
+if(model)requestAnimationFrame(draw)
 document.body.append(q('.sound'));
 (()=>{
  const button=document.querySelector('.sound')
@@ -341,15 +343,19 @@ function editorial(){
 if(model){
  editorial()
  const jumpTo=location.hash.slice(1)
- if(['tools','skills','about','work','casestudy','services','contact','projects'].includes(jumpTo)){
+ if(['stats','tools','skills','about','work','casestudy','services','contact','projects'].includes(jumpTo)){
   let interacted=false
   const cancelJump=()=>{interacted=true}
   for(const k of ['wheel','pointerdown','touchstart','keydown'])addEventListener(k,cancelJump,{passive:true,once:true})
   const restore=()=>{
    if(interacted||location.hash.slice(1)!==jumpTo)return
-   if(jumpTo==='contact')scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})
+   if(jumpTo==='stats')scrollTo({top:shore.offsetHeight*4.83*.205,behavior:'instant'})
+   else if(jumpTo==='contact')scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})
    else document.getElementById(jumpTo)?.scrollIntoView({block:'start',behavior:'instant'})
   }
+  restore()
+  scrollScene()
+  actual=progress;station=slideTo;travel=track
   requestAnimationFrame(()=>requestAnimationFrame(restore))
   addEventListener('load',()=>document.fonts.ready.then(()=>requestAnimationFrame(restore)),{once:true})
  }
