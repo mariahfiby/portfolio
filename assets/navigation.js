@@ -115,8 +115,20 @@ document.body.append(q('.sound'));
  const label=button.querySelector('#audioLabel')
  const title=document.createElement('span')
  title.className='scoreTitle';title.setAttribute('aria-hidden','true');button.prepend(title)
- const songs=['Until I Found You','Rewrite the Stars','Cupid','Golden Hour','Save Your Tears','Risk It All']
- const levels=[.101,.081,.082,.12,.106,.094]
+ // The track index is both its MP3 filename and its ID when moving between sites.
+ // Adjust playback gain per recording to keep the violin behind the ambient sound.
+ const songs=[
+  ['Until I Found You',.101],
+  ['Rewrite the Stars',.081],
+  ['Cupid',.082],
+  ['Golden Hour',.12],
+  ['Save Your Tears',.106],
+  ['Risk It All',.094],
+  ['I Think They Call This Love',.075],
+  ['Without Me',.115],
+  ['Through the Years',.195],
+  ['It Might Be You',.165]
+ ]
  const player=new Audio()
  player.preload='none';player.setAttribute('playsinline','')
  let saved=-1,muted=false,on=false,failures=0,sequence=0,ac,level,source,bed
@@ -130,7 +142,8 @@ document.body.append(q('.sound'));
   return out
  }
  const here=new URL(location.href),handoff=here.searchParams.get('score')
- const resume=handoff&&/^([0-5])-(\d{1,6})-([01])$/.exec(handoff)
+ const match=handoff&&/^(\d{1,3})-(\d{1,6})-([01])$/.exec(handoff)
+ const resume=match&&Number(match[1])<songs.length?match:null
  if(resume){
   here.searchParams.delete('score')
   try{history.replaceState(history.state,'',here.href)}catch{}
@@ -150,9 +163,10 @@ document.body.append(q('.sound'));
   button.setAttribute('aria-label',active?'Mute music and ocean':'Play music and ocean')
  }
  function loadSong(){
-  title.textContent=songs[song];button.title=songs[song]+' · Violin cover'
-  if(level)level.gain.value=levels[song]
-  else player.volume=levels[song]
+  const [name,gain]=songs[song]
+  title.textContent=name;button.title=name+' · Violin cover'
+  if(level)level.gain.value=gain
+  else player.volume=gain
   player.src=songSource(song)
  }
  function mix(){
@@ -161,7 +175,7 @@ document.body.append(q('.sound'));
   if(!Context)return
   try{
    ac=new Context()
-   level=ac.createGain();level.gain.value=levels[song];level.connect(ac.destination)
+   level=ac.createGain();level.gain.value=songs[song][1];level.connect(ac.destination)
    source=ac.createMediaElementSource(player);source.connect(level)
    player.volume=1
    const wave=ac.createBufferSource(),noise=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),data=noise.getChannelData(0)
@@ -173,7 +187,7 @@ document.body.append(q('.sound'));
    wave.connect(low).connect(bed).connect(ac.destination)
    osc.start();wave.start()
    ac.onstatechange=()=>paint(!muted&&!player.paused&&ac.state==='running')
-  }catch{if(!source){ac?.close().catch(()=>{});ac=null;level=null;player.volume=levels[song]}}
+  }catch{if(!source){ac?.close().catch(()=>{});ac=null;level=null;player.volume=songs[song][1]}}
  }
  function stop(){
   sequence++;on=false;paint(false);player.pause();ac?.suspend().catch(()=>{})
@@ -248,6 +262,7 @@ function updateGallery(){
  q('#gallery h3').textContent=name
  q('#gallery .micro').textContent='0'+(i+1)+' / 04    —    '+role
  q('#story').hidden=i===0;q('#galaLink').hidden=i!==2
+ q('#story').textContent=items[i][2]==='csBreezeWrap'?'Case study & asset converter ↗':'Read case study ↗'
  q('#explorePets').hidden=i!==0
  q('#movePet').hidden=i!==0||!model
  if(!reduceMotion&&model){const caption=q('#gallery h3');caption.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'ease-out'})}
@@ -264,6 +279,19 @@ q('#story').onclick=()=>{
  row.querySelector('summary').focus({preventScroll:true})
  row.scrollIntoView({block:'start',behavior:reduceMotion?'instant':'smooth'})
 }
+const converter=q('#breeze-converter')
+function openConverter(){
+ converter.closest('details').open=true
+ converter.focus({preventScroll:true})
+ converter.scrollIntoView({block:'start',behavior:reduceMotion?'instant':'smooth'})
+}
+q('a[href="#breeze-converter"]').addEventListener('click',event=>{
+ event.preventDefault()
+ if(location.hash!=='#breeze-converter')history.pushState(null,'','#breeze-converter')
+ openConverter()
+})
+addEventListener('hashchange',()=>{if(location.hash==='#breeze-converter')openConverter()})
+if(location.hash==='#breeze-converter')converter.closest('details').open=true
 updateGallery()
 function trackChapters(){
  const sections=Array.from(document.querySelectorAll('section.coastChapter'))
@@ -295,7 +323,7 @@ function trackChapters(){
 if(model){
  trackChapters()
  const jumpTo=location.hash.slice(1)
- if(['stats','tools','skills','about','work','casestudy','services','contact','projects'].includes(jumpTo)){
+ if(['stats','tools','skills','about','work','casestudy','services','contact','projects','breeze-converter'].includes(jumpTo)){
   let interacted=false
   const cancelJump=()=>{interacted=true}
   for(const k of ['wheel','pointerdown','touchstart','keydown'])addEventListener(k,cancelJump,{passive:true,once:true})

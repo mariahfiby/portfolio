@@ -27,7 +27,7 @@
 <link rel="preload" href="./assets/three.min.js?v=coast8" as="script">
 <link rel="preload" href="./assets/pets.js?v=coast8" as="script">
 <link rel="preload" href="./assets/coast.js?v=coast8" as="script">
-<link rel="preload" href="./assets/navigation.js?v=coast9" as="script">
+<link rel="preload" href="./assets/navigation.js?v=coast10" as="script">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -226,6 +226,20 @@
   .cs-tag { color: var(--muted); font-size: 0.88rem; }
   .cs-section { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
   .cs-section:last-of-type { border-bottom: none; }
+  #breeze-converter {
+    margin: 24px 0 6px; padding: 2px 0 2px clamp(14px,1.6vw,24px);
+    border-inline-start: 2px solid #ffdf7466; scroll-margin-top: 100px;
+  }
+  #breeze-converter:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+  #breeze-converter h3 {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px;
+    font:400 clamp(23px,2vw,34px)/1.12 Georgia,serif; letter-spacing:-.025em;
+    margin-bottom:10px; color:#fff8eb;
+  }
+  #breeze-converter h3 small {
+    color:#ffea83; font:600 10px/1.6 Arial,sans-serif; letter-spacing:.12em;
+    text-transform:uppercase; white-space:nowrap;
+  }
   .cs-section h5 {
     font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
     color: #F6B84B; margin-bottom: 10px;
@@ -1309,7 +1323,8 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
                 </span>
                 <div class="lu-body">
                   <div class="lu-top"><span class="lu-name">BreezeMC</span><span class="lu-tag live">Live</span></div>
-                  <p>Our Lifesteal Minecraft server, with cross-play so Java and Bedrock players are on the same network. Season 0 is live across EU, India and Singapore, backed by a Discord community of 4000+ members.</p>
+                  <p>Our Lifesteal server brings Java and Bedrock players together across the EU, India and Singapore. Season 0 is live, with more than 4,000 members on Discord.</p>
+                  <a class="lu-site" href="#breeze-converter">How our asset converter works with Geyser ↓</a>
                   <div class="lu-shots" id="breezeShots" aria-label="BreezeMC screenshots"></div>
                   <div class="lu-links">
                     <a class="lu-site" href="https://stsstudio.org/" target="_blank" rel="noopener">Visit BreezeMC ↗</a>
@@ -2364,9 +2379,14 @@ $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot
       </details>
 
     <details class="indexRow portfolioLine" name="portfolio">
-        <summary class="lineTrigger"><i aria-hidden="true">04</i><span>Running a community of 4,000+ players</span><small>Community</small><b aria-hidden="true">+</b></summary>
+        <summary class="lineTrigger"><i aria-hidden="true">04</i><span>BreezeMC and its 4,000+ players</span><small>Community &amp; cross-play</small><b aria-hidden="true">+</b></summary>
         <div class="project-body">
-          <p>How I run player support, staff and events for BreezeMC, our cross-play Lifesteal network across three regions.</p>
+          <p>I coordinate player support, staff and events for BreezeMC, our Minecraft Lifesteal network. Our players share a world across Java and Bedrock, but each edition reads custom items differently.</p>
+
+          <div id="breeze-converter" tabindex="-1">
+            <h3>Our asset converter <small>Java → Bedrock</small></h3>
+            <p>If a Java player hands a custom sword to a Bedrock player, both should see the same design. We use our converter to bring the textures from our Java resource pack into Bedrock. Geyser’s item mappings tell Bedrock which item to show.</p>
+          </div>
 
       <div id="csBreezeWrap">
         <div class="demo-inner">
@@ -2382,8 +2402,8 @@ $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot
 
                   <div class="cs-hero">
                     <span class="cs-badge">Case Study</span>
-                    <h4>Running a 4000+ Member Minecraft Community</h4>
-                    <p class="cs-tag">Player support, staff and events behind BreezeMC</p>
+                    <h4>Running BreezeMC for 4,000+ players</h4>
+                    <p class="cs-tag">Player support, events and cross-play across three regions</p>
                   </div>
 
                   <figure class="cs-shot">
@@ -2409,7 +2429,7 @@ $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot
                     <div class="cs-meta">
                       <div><h5>My Role</h5><p>Community management &amp; player support</p></div>
                       <div><h5>Team</h5><p>Moderators and staff<br>Studio development team</p></div>
-                      <div><h5>Tools</h5><p>Discord, our ticket system, website staff tools, in-game moderation</p></div>
+                      <div><h5>Tools</h5><p>Discord, our ticket system, staff tools, in-game moderation, Geyser and our asset converter</p></div>
                     </div>
                   </div>
 
@@ -3241,7 +3261,7 @@ $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot
 <script src="./assets/three.min.js?v=coast8"></script>
 <script src="./assets/pets.js?v=coast8"></script>
 <script src="./assets/coast.js?v=coast8"></script>
-<script src="./assets/navigation.js?v=coast9" onerror="showCoastStill()"></script><script>if(document.body.classList.contains("starting")&&!document.getElementById("gl"))showCoastStill()</script>
+<script src="./assets/navigation.js?v=coast10" onerror="showCoastStill()"></script><script>if(document.body.classList.contains("starting")&&!document.getElementById("gl"))showCoastStill()</script>
 
 
 
