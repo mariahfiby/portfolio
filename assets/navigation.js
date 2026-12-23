@@ -1,6 +1,6 @@
 
 (()=>{
-const q=s=>document.querySelector(s), menu=q('#menu'), links=q('#links'),mast=q('#mast'),vista=q('#vista'),intro=q('#intro'),canvas=q('#embers'),ctx=canvas.getContext('2d')
+const q=s=>document.querySelector(s), menu=q('#menu'), links=q('#links'),mast=q('#mast'),intro=q('#intro')
 
 function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'}
 menu.onclick=()=>toggle(!links.classList.contains('open'))
@@ -8,10 +8,7 @@ mast.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
 function clock(){q('.clock time').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Manila',hour:'2-digit',minute:'2-digit'})}
 clock();setInterval(clock,10000)
-const dots=Array.from({length:68},()=>[Math.random(),Math.random(),Math.random()*6,Math.random()*1.8+.4])
-let x=0,y=0,X=0,Y=0
-function size(){canvas.width=q('#shore').clientWidth;canvas.height=q('#shore').clientHeight}
-size();addEventListener('resize',size)
+let x=0,y=0,X=0,Y=0,width,height
 addEventListener('pointermove',e=>{x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5})
 let model
 if(new URLSearchParams(location.search).has('still'))reduceMotion=true
@@ -21,8 +18,6 @@ try{
 if(!reduceMotion)try{model=lighthouse()}catch(error){console.warn('Using static coast',error)}
 if(!model){
  window.showCoastStill()
- const ids=['projects','casestudy','services','about','skills','tools','work']
- ids.forEach((name,index)=>{const num=q('#'+name+' .idx');if(num)num.textContent=String(index+3).padStart(2,'0')})
 }else{
  model.gl.addEventListener('webglcontextlost',evt=>{
    evt.preventDefault()
@@ -31,7 +26,7 @@ if(!model){
  },{once:true})
 }
 const wingLink=q('#wingLink')
-let voyage,shore=q('#shore'),reel,flare,progress=0,dirty=true,base=q('.base'),mark
+let voyage,shore=q('#shore'),reel,progress=0,base=q('.base')
 const clamp=v=>Math.min(1,Math.max(0,v))
 function smooth(a,b,v){let k=clamp((v-a)/(b-a));return k*k*(3-2*k)}
 if(model){
@@ -43,7 +38,6 @@ if(model){
  shore.insertAdjacentHTML('beforeend','<div id="reel" inert></div>')
  reel=q('#reel')
  reel.append(q('#gallery'))
- q('#projects h2').textContent='Projects & demos'
  q('.more').href='#projects'
  q('.identity').href='#voyage'
  document.body.style.overflowX='clip'
@@ -65,7 +59,11 @@ if(model){
  e.preventDefault();go()
  }))
  q('#chapters a[href="#stats"]').onclick=e=>{e.preventDefault();scrollTo({top:shore.offsetHeight*4.83*.205,behavior:'smooth'})}
- function resize(){size();model.resize(canvas.width,canvas.height);dirty=true}
+ function resize(){
+  width=shore.clientWidth
+  height=shore.clientHeight
+  model.resize(width,height)
+ }
  resize();addEventListener('resize',resize)
 }
 let actual=0,previous=0,travel=0,track=0,station=0,slideTo=0
@@ -93,7 +91,7 @@ function draw(t){
  station+=(slideTo-station)*(1-Math.exp(-dt*.014))
  if(Math.abs(slideTo-station)<.001)station=slideTo
  if(Math.round(station)!==i){i=Math.round(station);updateGallery()}
- model.render(canvas.width,canvas.height,p,t*.001,X,Y,travel,station)
+ model.render(width,height,p,t*.001,X,Y,travel,station)
  if(firstFrame){
   firstFrame=false
   document.body.classList.remove('starting','jump')
@@ -261,70 +259,24 @@ function change(n){
 q('#prev').onclick=()=>change((i+3)%4)
 q('#next').onclick=()=>change((i+1)%4)
 q('#story').onclick=()=>{
- const b=q('[aria-controls="'+items[i][2]+'"]')
- if(model){
- const row=b.closest('.indexRow'),button=row.querySelector('.lineTrigger')
- if(!row.classList.contains('isOpen'))button.click()
- button.focus({preventScroll:true});row.scrollIntoView({block:'start'});return
- }
- if(b.getAttribute('aria-expanded')!=='true')b.click()
- b.focus({preventScroll:true});b.scrollIntoView({block:'center'})
+ const row=document.getElementById(items[i][2]).closest('details')
+ row.open=true
+ row.querySelector('summary').focus({preventScroll:true})
+ row.scrollIntoView({block:'start',behavior:reduceMotion?'instant':'smooth'})
 }
 updateGallery()
-function editorial(){
- const qa=(s,el=document)=>Array.from(el.querySelectorAll(s))
- const closeAll=()=>{document.querySelectorAll('.indexRow.isOpen').forEach(el=>{el.classList.remove('isOpen');el.querySelector('.lineTrigger').setAttribute('aria-expanded','false')})}
- function fold(el,label,caption,kind){
-  const row=document.createElement('div')
-  row.className='indexRow '+kind
-  const trigger=document.createElement('button')
-  trigger.className='lineTrigger'
-  trigger.innerHTML='<span>'+label+'</span><small>'+caption+'</small><b aria-hidden="true">+</b>'
-  if(kind==='portfolioLine'){
-   const num=document.createElement('i')
-   num.textContent=String(el.closest('section').querySelectorAll('.indexRow').length+1).padStart(2,'0')
-   num.setAttribute('aria-hidden','true');trigger.prepend(num)
-  }
-  trigger.setAttribute('aria-expanded','false')
-  el.before(row);row.append(trigger,el)
-  trigger.onclick=()=>{
-    const expand=!row.classList.contains('isOpen')
-    closeAll()
-    if(expand){
-     row.classList.add('isOpen');trigger.setAttribute('aria-expanded','true')
-     const toggle=el.querySelector('.demo-toggle')
-     if(toggle&&toggle.getAttribute('aria-expanded')!=='true')toggle.click()
-     requestAnimationFrame(()=>{if(row.getBoundingClientRect().bottom>innerHeight||row.getBoundingClientRect().top<88)row.scrollIntoView({block:'start',behavior:'smooth'})})
-    }
-  }
- }
- qa('.project-card').forEach((el,j)=>{
-  const title=['STS Studio','STS Studio CRM','Bridgepoint','Game builds & scripts','Salary tracker','Social Medias','Building STS Studio from scratch','Gala Client · Minecraft Java &amp; Bedrock','How I closed $379K in sales','Running a community of 4,000+ players'][j]||el.querySelector('h3').textContent
-  fold(el,title,['Studio','Web app','Web app','Game design','Web app','TikTok & Instagram','Studio','Product','Sales','Community'][j]||'','portfolioLine')
- })
- qa('.svc-card').forEach(el=>fold(el,el.querySelector('h3').textContent,'','skillLine'))
- qa('.work-item').forEach(el=>fold(el,el.querySelector('h3').textContent,el.querySelector('.when').textContent,'jobLine'))
-
- q('#projects h2').textContent='Projects & demos'
- q('#casestudy h2').textContent='Case studies'
- q('#services h2').textContent='What I do'
- q('#about h2').textContent='About me'
- q('#work h2').textContent='Experience'
- const nums=['03','04','05','06','07','08','09']
- const ids=['projects','casestudy','services','about','skills','tools','work']
- ids.forEach((id,i)=>{
-  const section=q('#'+id)
-  section.classList.add('coastChapter')
-  section.querySelector('.idx').textContent=nums[i]
- })
+function trackChapters(){
+ const sections=Array.from(document.querySelectorAll('section.coastChapter'))
  const nav=document.createElement('nav')
  nav.id='trail';nav.setAttribute('aria-label','Section navigation')
- ids.forEach((id,i)=>{
-  const a=document.createElement('a');a.href='#'+id;a.innerHTML='<i></i>'+nums[i]
-  a.setAttribute('aria-label',q('#'+id+' h2').textContent);nav.append(a)
+ sections.forEach(section=>{
+  const a=document.createElement('a')
+  a.href='#'+section.id
+  a.innerHTML='<i></i>'+section.querySelector('.idx').textContent
+  a.setAttribute('aria-label',section.querySelector('h2').textContent)
+  nav.append(a)
  })
  document.body.append(nav)
- const sections=ids.map(id=>q('#'+id))
  function updateChapter(){
   const at=innerHeight*.48
   const active=sections.findIndex(s=>{const r=s.getBoundingClientRect();return r.top<=at&&r.bottom>=at})
@@ -341,7 +293,7 @@ function editorial(){
 }
 
 if(model){
- editorial()
+ trackChapters()
  const jumpTo=location.hash.slice(1)
  if(['stats','tools','skills','about','work','casestudy','services','contact','projects'].includes(jumpTo)){
   let interacted=false

@@ -27,29 +27,31 @@
 <link rel="preload" href="./assets/three.min.js?v=coast8" as="script">
 <link rel="preload" href="./assets/pets.js?v=coast8" as="script">
 <link rel="preload" href="./assets/coast.js?v=coast8" as="script">
-<link rel="preload" href="./assets/navigation.js?v=coast8" as="script">
+<link rel="preload" href="./assets/navigation.js?v=coast9" as="script">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mariah Fiby Clado",
+    "jobTitle": "Sales Representative",
+    "url": "https://mariahfiby.com/",
+    "email": ["cladomariahfibya@gmail.com","mariahfiby26@gmail.com"],
+    "nationality": "Filipino",
+    "knowsAbout": ["Sales", "Account Management", "CRM", "Customer Retention", "Game Development", "Roblox", "Blender", "Web Development"],
+    "worksFor": { "@type": "Organization", "name": "STS Studio", "url": "https://stsstudio.org/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Arellano University" }
+  }
+  </script>
 <style>
+
   :root {
-    --bg-deep:    #0B0E1A;
-    --text:       #F3F5FB;
-    --muted:      #AEB6CC;
-    --peach:      #FFA96B;
-    --peach-soft: #FFC59A;
-    --lav:        #B9A7FF;
-
-    /* glass tokens */
-    --glass:      linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035)), rgba(14,17,30,0.26);
-    --glass-solid:linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)), rgba(12,15,26,0.48);
-    --brd:        rgba(255,255,255,0.16);
-    --brd-hi:     rgba(255,255,255,0.30);
-    --blur:       blur(22px) saturate(150%);
-    --shadow:     0 14px 46px rgba(0,0,0,0.38);
-    --inset-hi:   inset 0 1px 0 rgba(255,255,255,0.28);
-
+    --brd-hi: rgba(255,255,255,.3);
+    --blur: blur(22px) saturate(150%);
     --serif: "Cormorant Garamond", Georgia, serif;
     --sans:  "Jost", system-ui, -apple-system, sans-serif;
     --mono:  "Jost", system-ui, sans-serif;
@@ -62,22 +64,10 @@
   body {
     font-family: var(--sans);
     color: var(--text);
-    background:
-      radial-gradient(120% 90% at 82% 2%, #24344f 0%, rgba(36,52,79,0) 55%),
-      radial-gradient(120% 90% at 6% 100%, #2a1c3e 0%, rgba(42,28,62,0) 55%),
-      var(--bg-deep);
     line-height: 1.6;
     letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-  }
-
-  #vanta-bg { position: fixed; inset: 0; z-index: -2; }
-  #vanta-bg::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(150% 100% at 50% 0%, rgba(11,14,26,0) 42%, rgba(11,14,26,0.55) 100%),
-      linear-gradient(180deg, rgba(11,14,26,0.30) 0%, rgba(11,14,26,0.12) 45%, rgba(11,14,26,0.45) 100%);
   }
 
   ::selection { background: var(--peach); color: #201206; }
@@ -90,74 +80,17 @@
     color: var(--peach-soft);
   }
 
-  /* ---------- Glass base ---------- */
-  .glass {
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-    border: 1px solid var(--brd);
-    border-radius: 26px;
-    box-shadow: var(--shadow), var(--inset-hi);
-    position: relative; overflow: hidden;
-  }
-  .glass.solid { background: var(--glass-solid); }
-  /* specular sheen sweep on hover */
-  .glass.lift { transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.35s ease; }
-  .glass.lift::after {
-    content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.14), transparent);
-    transform: skewX(-18deg); transition: left 0.6s ease; pointer-events: none;
-  }
-  .glass.lift:hover { transform: translateY(-4px); border-color: var(--brd-hi); }
-  .glass.lift:hover::after { left: 120%; }
-
-  /* ---------- Floating glass nav ---------- */
-  .nav-pill {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-    z-index: 40; display: flex; align-items: center; gap: 4px;
-    padding: 7px; border-radius: 999px;
-    background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-    border: 1px solid var(--brd); box-shadow: var(--shadow), var(--inset-hi);
-    max-width: calc(100vw - 24px);
-  }
-  .nav-pill a {
-    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.01em;
-    color: var(--muted); padding: 8px 15px; border-radius: 999px;
-    transition: color 0.2s ease, background 0.25s ease; white-space: nowrap;
-  }
-  .nav-pill a:hover { color: var(--text); background: rgba(255,255,255,0.08); }
-  .nav-pill a.accent { color: #201206; background: var(--peach); font-weight: 600; }
-  .nav-pill a.accent:hover { background: var(--peach-soft); }
-
-  /* ---------- Hero ---------- */
-  header.hero {
-    min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
-    padding: 130px 0 70px;
-  }
-  .hero h1 {
-    font-family: var(--serif); font-weight: 500;
-    font-size: clamp(3.2rem, 10vw, 7rem); line-height: 0.98; letter-spacing: 0.01em;
-    margin: 16px 0 8px;
-  }
-  .hero h1 .last { font-style: italic; color: var(--peach-soft); }
-  .hero .tag {
-    font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 2rem);
-    color: var(--text); max-width: 22ch; line-height: 1.3; margin-top: 10px;
-  }
-  .hero .tag em { font-style: italic; color: var(--peach-soft); }
-
-  .contact-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   .chip {
     display: inline-flex; align-items: center; gap: 9px;
     font-size: 0.86rem; color: var(--text);
     padding: 11px 18px; border-radius: 999px;
-    background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+    background: transparent; -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
     border: 1px solid var(--brd); box-shadow: var(--inset-hi);
   }
   .chip svg { width: 15px; height: 15px; opacity: 0.85; }
   .chip.link { transition: border-color 0.25s ease, transform 0.2s ease; }
   .chip.link:hover { border-color: var(--brd-hi); transform: translateY(-2px); }
 
-  .hero-cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .btn {
     font-size: 0.86rem; font-weight: 600; letter-spacing: 0.02em;
     padding: 14px 26px; border-radius: 999px; cursor: pointer;
@@ -165,13 +98,7 @@
     transition: transform 0.2s ease, background 0.25s ease;
   }
   .btn:hover { transform: translateY(-2px); background: var(--peach-soft); }
-  .btn.ghost {
-    color: var(--text); background: rgba(255,255,255,0.06); border-color: var(--brd);
-    -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  }
-  .btn.ghost:hover { background: rgba(255,255,255,0.12); }
-
-  /* ---------- Section scaffolding ---------- */
+  /* Section headings */
   section { padding: 90px 0; position: relative; }
   .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 34px; }
   .sec-head .idx { font-family: var(--mono); font-size: 0.78rem; color: var(--peach); }
@@ -183,13 +110,10 @@
   .about-me p { font-size: 1.02rem; color: var(--text); max-width: 74ch; margin-bottom: 14px; }
   .about-me p:last-child { margin-bottom: 0; }
 
-  /* ---------- Bento overview ---------- */
-  .panel { padding: 26px 28px; }
   .panel .plabel {
     font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.2em;
     text-transform: uppercase; color: var(--peach); margin-bottom: 14px; display: block;
   }
-
 
   .lang-row { margin-bottom: 16px; }
   .lang-row:last-child { margin-bottom: 0; }
@@ -198,31 +122,7 @@
   .meter { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.10); overflow: hidden; }
   .meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lav), var(--peach)); }
 
-  .kv { display: flex; flex-direction: column; gap: 9px; font-size: 0.85rem; }
-  .kv div { display: flex; justify-content: space-between; gap: 12px; }
-  .kv div span:first-child { color: var(--muted); }
-  .kv div span:last-child { text-align: right; }
-
-
-  /* ---------- Experience / Education cards ---------- */
-  .stack { display: flex; flex-direction: column; gap: 16px; }
-  .card { padding: 26px 30px; }
-  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.55rem; line-height: 1.15; }
-  .card .org { color: var(--peach-soft); font-size: 0.92rem; font-weight: 500; margin-top: 2px; }
-  .card .when {
-    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em;
-    color: var(--muted); white-space: nowrap;
-  }
-  .card p { color: var(--muted); font-size: 0.95rem; margin-top: 12px; max-width: 62ch; }
-  .card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
-  .card ul li { position: relative; padding-left: 18px; font-size: 0.92rem; color: var(--muted); }
-  .card ul li::before { content: "›"; position: absolute; left: 0; color: var(--peach); }
-
-  .role-note { font-size: 0.6em; font-style: italic; color: var(--muted); font-weight: 400; }
-
   /* ---------- Skills categories ---------- */
-
 
   .skills-panel { padding: 4px 30px; }
   .skill-row {
@@ -270,57 +170,13 @@
   .tool-name { font-size: 0.8rem; color: var(--text); }
   @media (max-width: 860px) { .tools-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); } }
 
-  /* ---------- Work panel ---------- */
-  .work-panel { padding: 4px 32px; }
-  .work-item {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    flex-wrap: wrap; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.10);
-  }
-  .work-item:last-child { border-bottom: none; }
-  .work-item h3 { font-family: var(--serif); font-weight: 500; font-size: 1.55rem; line-height: 1.15; }
   .work-item .org { color: var(--peach-soft); font-size: 0.92rem; font-weight: 500; margin-top: 3px; }
-  .work-item .when { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
-
-  .a-icon {
-    width: 44px; height: 44px; flex: none; border-radius: 50%;
-    display: grid; place-items: center; color: var(--peach-soft);
-    background: linear-gradient(160deg, rgba(255,169,107,0.28), rgba(255,255,255,0.05));
-    border: 1px solid var(--brd); box-shadow: var(--inset-hi);
-  }
-  .a-icon svg { width: 20px; height: 20px; }
-  .a-title { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.15; }
-  .a-sub { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
-  @media (max-width: 860px) { .awards-list { grid-template-columns: 1fr; } }
-
-  /* ---------- Projects & sample works ---------- */
-  .projects-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .project-card { padding: 30px 32px; }
-  .project-card .plabel { display: block; }
-  .proj-title { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; line-height: 1.1; margin: 8px 0 12px; }
-  .project-card p { color: var(--muted); font-size: 0.98rem; max-width: 62ch; }
+  .project-body p { color: var(--muted); font-size: 0.98rem; max-width: 62ch; }
   .proj-link { display: inline-block; margin-top: 18px; font-size: 0.85rem; font-weight: 600; color: var(--peach-soft); transition: color 0.2s ease; }
   .proj-link:hover { color: var(--peach); }
 
-  .live-dot {
-    width: 8px; height: 8px; border-radius: 50%; background: #ff3b30; flex: none;
-    box-shadow: 0 0 8px rgba(255,59,48,0.85);
-    animation: liveBlink 1.3s ease-in-out infinite;
-  }
-  @keyframes liveBlink {
-    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px rgba(255,59,48,0.85); }
-    50% { opacity: 0.3; transform: scale(0.82); box-shadow: 0 0 3px rgba(255,59,48,0.4); }
-  }
-  .live-dot.green {
-    background: #30d158; box-shadow: 0 0 8px rgba(48,209,88,0.85);
-    animation: liveBlinkGreen 1.3s ease-in-out infinite;
-  }
-  @keyframes liveBlinkGreen {
-    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px rgba(48,209,88,0.85); }
-    50% { opacity: 0.3; transform: scale(0.82); box-shadow: 0 0 3px rgba(48,209,88,0.4); }
-  }
   .crm-frame-wrap { border-radius: 16px; overflow: hidden; border: 1px solid var(--brd); background: #0A0912; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
   .crm-frame-wrap iframe { display: block; width: 100%; height: 680px; border: 0; }
-  .live-demo-label { color: #ff3b30; font-weight: 600; letter-spacing: 0.02em; }
   @media (max-width: 860px) { .crm-frame-wrap iframe { height: 560px; } }
 
   /* ---------- iMac + case study ---------- */
@@ -461,8 +317,6 @@
   .stat-band {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 6px; padding: 26px 20px; border-radius: 20px;
-    background: var(--glass); border: 1px solid var(--brd);
-    box-shadow: var(--inset-hi); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
   }
   .stat { text-align: center; padding: 10px 12px; position: relative; }
   .stat + .stat::before {
@@ -477,16 +331,7 @@
   @media (max-width: 620px) { .stat + .stat::before { display: none; } }
 
   /* ---------- Services ---------- */
-  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .svc-card { display: flex; flex-direction: column; gap: 10px; }
-  .svc-ico {
-    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    color: var(--sv); background: color-mix(in srgb, var(--sv) 16%, transparent);
-    border: 1px solid var(--brd); box-shadow: var(--inset-hi); margin-bottom: 4px;
-  }
-  .svc-ico svg { width: 23px; height: 23px; }
-  .svc-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.2; }
-  .svc-card > p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+  .service-body > p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
   .svc-proof {
     display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
     font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
@@ -573,7 +418,6 @@
   @media (max-width: 620px) { .lu-mq-item { width: 148px; margin-right: 10px; } }
   @media (prefers-reduced-motion: reduce) { .lu-mq-track { animation: none; } }
 
-
   /* ---------- Lightbox ---------- */
   .lb {
     position: fixed; inset: 0; z-index: 200; display: none;
@@ -597,26 +441,6 @@
     .lb-nav, .lb-close { width: 34px; height: 34px; }
     .lb-stage img { max-height: 62vh; }
   }
-
-  /* ---------- Testimonials ---------- */
-  .tst-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .tst-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding-top: 30px; }
-  .tst-mark {
-    position: absolute; top: 6px; left: 24px; font-family: var(--serif);
-    font-size: 4rem; line-height: 1; color: var(--peach); opacity: 0.34;
-  }
-  .tst-card blockquote { color: var(--text); font-size: 0.95rem; line-height: 1.7; font-style: italic; flex: 1; }
-  .tst-card figcaption { display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid var(--brd); }
-  .tst-name { font-family: var(--serif); font-size: 1.05rem; color: #fff; }
-  .tst-role { color: var(--muted); font-size: 0.76rem; letter-spacing: 0.04em; }
-
-  /* ---------- Flagship card ---------- */
-  .flagship { position: relative; overflow: hidden; }
-  .flagship::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(420px 220px at 88% 0%, rgba(255,169,107,0.14), transparent 70%);
-  }
-  .flagship .proj-title { font-size: clamp(2.1rem, 5vw, 2.9rem); }
 
   .sts-lineup { display: flex; flex-direction: column; }
   .lineup-row {
@@ -659,7 +483,6 @@
   }
   .lu-link:hover { border-color: var(--peach); color: var(--peach); }
   @media (max-width: 620px) { .lu-link { align-self: flex-start; } }
-
 
   /* ---------- MacBook mockup ---------- */
   .mb-has-video { aspect-ratio: 16 / 9; display: block; }
@@ -736,113 +559,11 @@
     .mb-sidebar { width: 40%; }
   }
 
-  /* ---------- iPhone 16 Pro Max mockup ---------- */
-  .ip-statusbar { padding: 0 22px; }
-  .ip-time {
-    position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
-    color: #fff; font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: 0.02em;
-  }
-  .ip-stat-right {
-    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
-    display: flex; align-items: center; gap: 6px;
-  }
-  .ip-sig, .ip-wifi { fill: #fff; }
-  .ip-sig { width: 17px; height: 11px; }
-  .ip-wifi { width: 16px; height: 11px; }
-  .ip-batt {
-    position: relative; width: 24px; height: 12px; border-radius: 3.5px;
-    border: 1px solid rgba(255,255,255,0.5); padding: 1.5px; display: block;
-  }
-  .ip-batt::after {
-    content: ""; position: absolute; right: -3px; top: 50%; transform: translateY(-50%);
-    width: 1.7px; height: 4px; border-radius: 0 2px 2px 0; background: rgba(255,255,255,0.5);
-  }
-  .ip-batt-fill { display: block; width: 78%; height: 100%; border-radius: 2px; background: #fff; }
-
-
-  .iphone {
-    position: relative; width: min(310px, 76vw);
-    margin: 8px auto 4px; border-radius: 56px; padding: 12px;
-    background:
-      linear-gradient(115deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 18%),
-      linear-gradient(295deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 22%),
-      linear-gradient(160deg, #5a5a63, #2c2c33 42%, #17171c);
-    box-shadow:
-      inset 0 0 0 1.5px rgba(255,255,255,0.22),
-      inset 0 0 0 5px #08080b,
-      inset 0 0 0 6px rgba(255,255,255,0.05),
-      0 30px 70px rgba(0,0,0,0.6),
-      0 8px 22px rgba(0,0,0,0.4);
-  }
-  /* antenna lines on the rail */
-  .iphone::before, .iphone::after {
-    content: ""; position: absolute; background: rgba(10,10,14,0.85); z-index: 2;
-  }
-  .iphone::before { top: 9%; left: 0; width: 3px; height: 7px; border-radius: 2px; }
-  .iphone::after  { bottom: 9%; right: 0; width: 3px; height: 7px; border-radius: 2px; }
-
-  .ip-screen {
-    position: relative; width: 100%;
-    border-radius: 44px; overflow: hidden; background: #000;
-    box-shadow: inset 0 0 14px rgba(0,0,0,0.9);
-  }
-  /* status strip holds the Dynamic Island so the artwork is never covered */
-  .ip-statusbar {
-    position: relative; height: 34px; background: #000;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .ip-island {
-    position: relative; width: 33%; height: 23px; border-radius: 999px; background: #000;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 3px rgba(0,0,0,1), inset 0 -1px 1px rgba(255,255,255,0.03);
-  }
-  .ip-island::after {
-    content: ""; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    width: 10px; height: 10px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #24384e 8%, #0a1018 55%, #000 90%);
-    box-shadow: inset 0 0 2px rgba(90,140,255,0.35);
-  }
-  .ip-screen img { width: 100%; height: auto; display: block; }
-  /* iOS home indicator */
-  .ip-home {
-    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-    width: 36%; height: 5px; border-radius: 999px;
-    background: rgba(255,255,255,0.85); mix-blend-mode: screen; opacity: 0.85;
-  }
-  /* glass reflection */
-  .ip-glare {
-    position: absolute; inset: 0; pointer-events: none; border-radius: 44px;
-    background: linear-gradient(118deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 24%, rgba(255,255,255,0) 42%);
-  }
-  .ip-btn {
-    position: absolute; border-radius: 3px; z-index: 1;
-    background: linear-gradient(90deg, #55555e, #2a2a31 55%, #1a1a1f);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
-  }
-  .ip-action { left: -3px; top: 16.5%; width: 3.5px; height: 4.5%; }
-  .ip-volup  { left: -3px; top: 24.5%; width: 3.5px; height: 7%; }
-  .ip-voldn  { left: -3px; top: 33.5%; width: 3.5px; height: 7%; }
-  .ip-power  { right: -3px; top: 27.5%; width: 3.5px; height: 10.5%; }
-
-
-  .demo-toggle {
-    display: inline-flex; align-items: center; gap: 9px; margin-top: 20px;
-    font-family: var(--sans); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; color: var(--text);
-    cursor: pointer; padding: 11px 20px; border-radius: 999px;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--brd);
-    -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-    transition: background 0.25s ease, border-color 0.25s ease;
-  }
-  .demo-toggle:hover { background: rgba(255,255,255,0.12); border-color: var(--brd-hi); }
-  .demo-toggle .chev { width: 16px; height: 16px; fill: none; stroke: var(--peach-soft); stroke-width: 2.2; transition: transform 0.3s ease; }
-  .demo-toggle.open .chev { transform: rotate(180deg); }
-  .demo-wrap { display: none; }
-  .demo-wrap.open { display: block; }
   .demo-inner { margin-top: 22px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.10); animation: demoIn 0.4s ease; }
   @keyframes demoIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
   /* ---------- Salary tracker (sample app) ---------- */
   .app-cap { color: var(--muted); max-width: 60ch; margin: -12px 0 26px; font-size: 0.98rem; }
-  .tracker { padding: 30px 32px; }
   .tk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
   .tk-stat { padding: 15px 18px; border: 1px solid var(--brd); border-radius: 18px; background: rgba(255,255,255,0.04); }
   .tk-stat .l { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--peach); }
@@ -875,7 +596,7 @@
   @media (max-width: 860px) { .tk-stats { grid-template-columns: repeat(2, 1fr); } }
 
   /* ---------- Contact ---------- */
-  .contact-card { padding: 60px 40px; text-align: center; }
+  .contact-card { text-align: center; }
   .contact-card h2 {
     font-family: var(--serif); font-weight: 500;
     font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.02; margin-bottom: 12px;
@@ -890,58 +611,24 @@
     color: var(--muted); flex-wrap: wrap; gap: 12px;
   }
 
-  /* ---------- Reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 860px) {
-    section { padding: 70px 0; }
-    .nav-pill a { padding: 8px 12px; font-size: 0.76rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .glass.lift::after { display: none; }
-    * { animation: none !important; }
-  }
-</style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mariah Fiby Clado",
-    "jobTitle": "Sales Representative",
-    "url": "https://mariahfiby.com/",
-    "email": ["cladomariahfibya@gmail.com","mariahfiby26@gmail.com"],
-    "nationality": "Filipino",
-    "knowsAbout": ["Sales", "Account Management", "CRM", "Customer Retention", "Game Development", "Roblox", "Blender", "Web Development"],
-    "worksFor": { "@type": "Organization", "name": "STS Studio", "url": "https://stsstudio.org/" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Arellano University" }
-  }
-  </script>
-<style>
-:root{--text:#fff8eb;--muted:#bdcbd5;--peach:#ffb387;--peach-soft:#ffd0ad;--lav:#90cacf;--glass:#0e2231;--shadow:none;--inset-hi:none;--brd:#ffffff24}
-body{background:#071622}
+:root{--text:#fff8eb;--muted:#bdcbd5;--peach:#ffb387;--peach-soft:#ffd0ad;--lav:#90cacf;--inset-hi:none;--brd:#ffffff24}
+body{background:#070917}
 #shore{height:100svh;min-height:600px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:0 7vw;color:#fff8ec}
-#vista{position:absolute;z-index:-3;width:max(100vw,177.78svh,1067px);aspect-ratio:16/9;left:70%;top:50%;transform:translate(-70%,-50%) scale(1.03);transform-origin:76% 42%;background:none}
-#lamp{position:absolute;left:78.75%;top:32.2%;width:1px;height:1px;box-shadow:0 0 24px 11px #fff1b4;animation:shine 6s ease-in-out infinite}
-#lamp:after{content:'';position:absolute;width:36vw;height:12vw;right:0;top:-6vw;background:linear-gradient(90deg,transparent,#ffe39a70);clip-path:polygon(0 0,100% 49%,100% 51%,0 100%);transform-origin:right;animation:beam 6s ease-in-out infinite}
-@keyframes beam{50%{transform:rotate(9deg) scaleX(.35)}}
-@keyframes shine{50%{opacity:.12}}
+#vista{position:absolute}
+
 #shore:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#04142160,transparent 65%),linear-gradient(#03122359,transparent 22%,transparent 71%,#04111ed9)}
-#embers{position:absolute;inset:0;pointer-events:none;z-index:-1}
-#mast,.base,.identity,#links,.more,.sound,.look,.controls{display:flex;align-items:center}
+
+#mast,.base,.identity,#links,.more,.sound,.controls{display:flex;align-items:center}
 #mast,.base{justify-content:space-between;left:5%;width:90%}
 #mast{position:fixed;top:0;height:94px;z-index:80;font-size:15px;transition:.4s}
 #mast.down{height:68px;background:#061522eb;backdrop-filter:blur(15px);width:100%;left:0;padding:0 5%}
 .identity{font:600 39px/1 var(--serif);letter-spacing:-.13em}
-.identity i{color:var(--peach);font:19px Georgia;margin:-17px 0 0 8px}
+
 #links{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 #mast a:hover,.more:hover,.sound:hover{color:var(--peach-soft)}
-.talk,.look{border-radius:50px;border:1px solid #fff9;padding:10px 23px;white-space:nowrap}
-.talk span,.look span{margin-left:14px;font:20px Arial}
-#mast .talk:hover,.look:hover{background:var(--peach-soft);color:#10202d}
+.talk{border-radius:50px;border:1px solid #fff9;padding:10px 23px;white-space:nowrap}
+.talk span{margin-left:14px;font:20px Arial}
+#mast .talk:hover{background:var(--peach-soft);color:#10202d}
 #menu{display:none}
 #intro{margin-top:1vh;animation:enter 1.2s both}
 @keyframes enter{from{opacity:0;translate:0 26px}}
@@ -951,9 +638,7 @@ body{background:#071622}
 #shore h1{font:500 clamp(85px,min(11.5vw,18vh),210px)/.8 var(--serif);letter-spacing:-.058em;margin:3.7vh 0 3vh -.04em}
 #shore h1 em{color:#ffcca7;font-weight:400}
 .roles{font-size:clamp(16px,1.45vw,24px);letter-spacing:.015em;display:flex;align-items:center;gap:.8em}
-.roles b{font-size:.64em;color:#ffbf91}
-.look{width:fit-content;background:#fff4e3;color:#10202d;font-size:16px;font-weight:500;margin-top:4vh;padding:14px 25px;transition:.3s;border:none}
-.look span{margin-left:25px}
+
 .base{position:absolute;bottom:5%;font-size:14px}
 .more{position:absolute;left:50%;transform:translateX(-50%);gap:12px}
 .more svg{animation:bob 2.6s infinite}
@@ -970,18 +655,18 @@ body{background:#071622}
 .clock time{color:#ffcfab}
 #stats{padding:65px 0 0}
 .stat-band{background:none!important;border:0!important;box-shadow:none!important}
-.glass{border-radius:14px;backdrop-filter:none}
+
 .sec-head h2{font-size:clamp(42px,6vw,88px);letter-spacing:-.045em}
 section{padding:65px 0;scroll-margin-top:42px}
 #gallery{position:relative;overflow:hidden;isolation:isolate;height:clamp(420px,45vw,625px);display:flex;align-items:end;padding:4%;margin-bottom:42px;border-radius:14px;background:#10202d}
-#gallery img,#gallery:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#gallery:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 #gallery:before{content:'';background:linear-gradient(transparent 25%,#04111bee);z-index:-1}
 #gallery h3{font:500 clamp(38px,5vw,77px)/1.2 var(--serif);margin:10px 0 18px}
 #story{color:white;cursor:pointer;background:none;border:none;border-bottom:1px solid;font:16px var(--sans);padding-bottom:4px}
 .controls{margin-left:auto;gap:12px}
 .controls button,#menu{border:1px solid #fff8;border-radius:50%;width:46px;height:46px;font:23px Arial}
 .controls button:hover{background:#ffffff35}
-#contact{background:linear-gradient(#071622,#07162299,#071622),var(--shore) center/cover}
+
 @media(max-width:850px){
 #mast{height:72px}
 #menu{display:block;margin-left:14px;width:39px;height:39px;font-size:18px}
@@ -990,13 +675,13 @@ section{padding:65px 0;scroll-margin-top:42px}
 #links.open{display:flex;top:100%;flex-direction:column;align-items:start;padding:25px 8%;background:#071622fa;width:100%;gap:20px;border-radius:14px;font-size:20px}
 }
 @media(max-aspect-ratio:1/1){
-#vista{width:max(145vw,99svh,600px);left:74%;top:0;transform:translateX(-74%);background-position:top center}
+
 #shore{background:#071622;padding:0 6%;align-items:end}
 #shore:before{background:linear-gradient(#04111e88,transparent 18%,transparent 30%,#071622 55%),linear-gradient(90deg,#08182870,transparent)}
 #intro{margin:0 0 16svh}
 #shore h1{font-size:min(19vw,12.5svh);margin:21px 0}
 .roles{font-size:clamp(13px,3.8vw,19px);gap:.53em}
-.look{margin-top:24px;padding:12px 21px}
+
 .micro{font-size:10px}
 .more{display:none}
 .base{bottom:4%}
@@ -1005,20 +690,18 @@ section{padding:65px 0;scroll-margin-top:42px}
 .controls{position:absolute;bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-<style>
 body.cinema{--peach:#ff5551;--peach-soft:#ff7e71;--serif:Arial,sans-serif;--sans:Arial,sans-serif;--text:#edf2f7}
 .cinema #mast{font:500 10px Arial;text-transform:uppercase;letter-spacing:.12em;height:78px}
-.cinema #links{position:static;transform:none;margin-left:auto;margin-right:3vw}
+body #links{position:static;transform:none;margin-left:auto;margin-right:3vw}
 .cinema .talk{border:none;padding:0}
 .cinema .identity{font:800 24px Arial;letter-spacing:-.085em}
-.cinema .identity i{color:#e7333e}
+
 #voyage #intro{position:absolute;top:17%;left:5vw;max-width:32vw}
 #voyage #intro h1{font:400 clamp(31px,3.35vw,75px)/.98 Arial;text-transform:uppercase;letter-spacing:-.047em;margin:1.6vw 0}
 #voyage #intro .micro{font-size:10px;font-weight:500;letter-spacing:.14em}
 #voyage #intro .available:before{background:#f22b39;box-shadow:none;width:5px;height:5px}
 #voyage #intro .roles{display:block;font:400 clamp(13px,1vw,17px)/1.48 Arial;max-width:21em;color:#e0e6ef}
-#voyage #intro .look{display:none}
+
 #voyage #shore:before{background:linear-gradient(90deg,#02081066,transparent 45%),linear-gradient(#03081566,transparent 21%,transparent 69%,#02050ad4);z-index:-1}
 #voyage .base{bottom:5%}
 #voyage .clock{display:none}
@@ -1033,10 +716,10 @@ body.cinema{--peach:#ff5551;--peach-soft:#ff7e71;--serif:Arial,sans-serif;--sans
 #reel #gallery:after{font:400 clamp(18px,2vw,38px)/1 Arial;letter-spacing:-.04em;text-transform:uppercase}
 #reel #gallery .micro{color:#ccd8ee}
 #reel #gallery h3{font-family:Arial;letter-spacing:-.065em}
-.cinema .glass{background:#0a1321bc;border-radius:2px;box-shadow:none}
+
 .cinema .sec-head h2{font-weight:400;letter-spacing:-.06em}
 @media(max-width:850px){
-.cinema #links{position:absolute;transform:translateX(-50%);margin:0;z-index:5;background:#070f1e}
+body #links{position:absolute;transform:translateX(-50%);margin:0;z-index:5;background:#070f1e}
 .cinema #menu{width:34px;height:34px}
 .cinema #mast{height:60px}
 .cinema .talk{margin-left:auto}
@@ -1050,8 +733,6 @@ body.cinema{--peach:#ff5551;--peach-soft:#ff7e71;--serif:Arial,sans-serif;--sans
 #chapters{gap:5vw}
 #voyage .more{display:none}
 }
-</style>
-<style>
 body.cinema #voyage #shore:before{background:radial-gradient(ellipse at left 22%,#02071477,transparent 48%),linear-gradient(#03091544,transparent 14%,transparent 74%,#020611cc)}
 #passage{position:absolute;left:5%;top:15%;opacity:0;pointer-events:none;text-shadow:0 2px 16px #030714;letter-spacing:-.03em}
 #passage strong{font:400 clamp(28px,3.3vw,65px)/1 Arial;display:block;text-transform:uppercase;letter-spacing:-.045em;margin:1.5vw 0 3vw}
@@ -1059,7 +740,7 @@ body.cinema #voyage #shore:before{background:radial-gradient(ellipse at left 22%
 #passage span{font:400 clamp(23px,2.5vw,46px) Arial}
 #passage small{display:block;font:10px/2 Arial;letter-spacing:.12em;text-transform:uppercase}
 #passage>small{color:#ffa3a3}
-#reel #gallery img[alt*="plaza"]{object-view-box:inset(29% 17% 14% 17%)}
+
 @media(max-aspect-ratio:96/100){
 #passage{top:62%;padding:15px;background:#040b17aa;left:0;width:100%}
 #passage strong{font-size:24px}
@@ -1067,7 +748,6 @@ body.cinema #voyage #shore:before{background:radial-gradient(ellipse at left 22%
 #passage div{gap:26px}
 #voyage .base .more{display:flex;font-size:0;gap:0;left:54%}
 }
-</style><style>
 #stats .stat-band{background:rgba(3,10,21,.94)!important;border:1px solid #a8c3df47!important;border-radius:4px;padding:30px 12px;gap:0;grid-template-columns:repeat(4,1fr)}
 #stats .stat b{color:#ff9585;font:600 clamp(32px,4vw,58px)/1.1 Arial;letter-spacing:-.045em}
 #stats .stat small{color:#fff;font:500 clamp(14px,1.09vw,18px)/1.5 Arial;letter-spacing:0;margin-top:12px}
@@ -1076,19 +756,19 @@ body.cinema{--muted:#d9e4f4;--text:#fff;--peach:#ff9585;--peach-soft:#ffad9c}
 body.cinema>section,body.cinema #stats,body.cinema #contact{background:none}
 body.cinema>section:not(#stats):not(#contact){background:linear-gradient(90deg,transparent 16%,#0309174d 32%,#040a16f0 60%)}
 body.cinema>section:not(#stats):not(#contact)>.wrap{margin-left:auto;margin-right:3.5vw;width:min(62vw,1040px)}
-body.cinema .glass{background:rgba(4,12,25,.93);border-color:#b8d0ec38}
+
 body.cinema .panel p,body.cinema .about-me p,body.cinema .app-cap{color:#e4edf8}
 body.cinema .sec-head,body.cinema .app-cap,body.cinema #contact,body.cinema #passage{text-shadow:0 2px 5px #000,0 0 18px #010813}
 body.cinema #passage{background:linear-gradient(90deg,#030917ed,#03091778 78%,transparent);padding:24px 6vw 24px 5vw;left:0}
 body.cinema #passage small{font-weight:600;font-size:11px}
 body.cinema #passage span{color:#ffa899}
 body.cinema #passage span small{color:white}
-body.cinema #contact{min-height:90svh;display:flex;align-items:flex-end;padding:8vh 0;background:linear-gradient(transparent 44%,#01071299)} body.cinema #contact .wrap{width:100%} body.cinema #contact .glass{background:#020914cc}
+body.cinema #contact{min-height:90svh;display:flex;align-items:flex-end;padding:8vh 0;background:linear-gradient(transparent 44%,#01071299)} body.cinema #contact .wrap{width:100%}
 body.cinema #contact .wrap{max-width:94vw}
 body.cinema #contact a{overflow-wrap:anywhere}
 body.cinema footer{background:#020914e3}
 body.cinema .sec-head h2{font-size:clamp(36px,4.5vw,74px)}
-body.cinema .reveal{opacity:1;transform:none}
+
 @media(max-width:1040px){
  body.cinema>section:not(#stats):not(#contact)>.wrap{width:min(100%,800px);margin:auto}
  body.cinema>section:not(#stats):not(#contact){padding:9vh 0;background:linear-gradient(90deg,#01091955,#01091999)}
@@ -1105,13 +785,11 @@ body.cinema .reveal{opacity:1;transform:none}
  body.cinema #passage small{font-size:9px}
  body.cinema>section:not(#stats):not(#contact){padding-top:18vh}
 }
-</style>
-<style>
 body.cinema{overflow-x:clip;background:#091524}
 #voyage{height:585svh;position:relative}
 #voyage #shore{height:100svh;min-height:0;position:sticky;top:0;background:none}
-#voyage #vista,#voyage #embers,#voyage #lamp{display:none}
-#gl{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100svh}
+#voyage #vista{display:none}
+#gl{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100svh}
 #voyage #shore:before{background:linear-gradient(90deg,#030d19b8,transparent 66%),linear-gradient(#05101e55,transparent 20%,transparent 70%,#050e19ab);opacity:var(--veil)}
 #voyage #shore:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12vw #050d1a60}
 #voyage #intro{animation:none}
@@ -1120,23 +798,22 @@ body.cinema{overflow-x:clip;background:#091524}
 #voyage #reel{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:6% 6% 0;background:radial-gradient(ellipse at 84% 52%,#050f1bcc,transparent 64%);z-index:2}
 #reel #gallery{overflow:visible;padding:0;margin:0;width:49%;height:auto;display:grid;grid-template-columns:1fr auto;gap:24px 12px;align-items:end;border-radius:0;background:transparent}
 #reel #gallery:before{display:none}
-#reel #gallery img{grid-column:1/-1;position:static;display:block;aspect-ratio:1.82;height:auto;max-height:43svh;box-shadow:0 20px 60px #03070d77}
+
 #reel #gallery h3{font-size:clamp(32px,4.2vw,85px);line-height:1;letter-spacing:-.045em;margin:12px 0 16px}
 #reel #gallery .micro{font-size:10px;color:#ffd0a4}
 #reel .controls{position:static;margin:0;align-self:end}
 #reel #story{font-size:15px}
 #reel #gallery:after{content:'Selected work';position:absolute;bottom:calc(100% + 16px);font:italic 400 clamp(32px,3vw,64px)/1 var(--serif)}
-#reel #gallery img[alt*="plaza"]{object-view-box:inset(21% 11% 6% 11%)}
+
 body.cinema>section{background:linear-gradient(90deg,#06131f9c,#06131fed 62%)}
 body.cinema #stats{background:linear-gradient(transparent,#06131fb8 65%);padding:15vh 0 6vh}
 body.cinema footer{background:#030913df}
-body.cinema #intro .look{background:none;color:var(--text);border:0;border-radius:0;border-bottom:1px solid #fff9;padding:6px 0}
-body.cinema #intro .look:hover{color:var(--peach)}
+
 @media(max-aspect-ratio: 96/100){
 #voyage #shore:before{background:linear-gradient(#06142144,transparent 20%,#03111f52 41%,#040d1adb 73%)}
 #voyage #reel{padding:0 7% 6svh;align-items:end;background:linear-gradient(transparent 23%,#03111fb0 80%,transparent)}
 #reel #gallery{width:100%;gap:17px 0}
-#reel #gallery img{max-height:26svh}
+
 #reel #gallery>div:first-of-type{position:static}
 #reel .controls{gap:8px}
 #reel .controls button{width:38px;height:38px}
@@ -1144,15 +821,13 @@ body.cinema #intro .look:hover{color:var(--peach)}
 #reel #gallery:after{display:none}
 #reel #gallery h3{font-size:clamp(24px,6.9vw,40px)}
 }
-</style>
-<style>
 body.cinema #voyage{height:832svh}
 body.cinema #mast.down{background:linear-gradient(#020813ef,#040b1594,transparent);backdrop-filter:none}
 body.cinema #mast{height:76px}
 .cinema #mast a{text-shadow:0 2px 5px #000}
 body.cinema #voyage #reel{padding:0;background:linear-gradient(0deg,#020814ed,transparent 29%);display:block}
 #voyage #reel #gallery{width:100%;height:100%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 6vw 7svh;overflow:hidden;position:relative;gap:14px}
-#voyage #reel #gallery img{display:none}
+
 #voyage #reel #gallery:after{top:14%;bottom:auto;left:6%;font:500 11px Arial;letter-spacing:.22em;color:#fff;display:block;content:'03   /   SELECTED WORK'}
 #voyage #reel #gallery h3{font:400 clamp(44px,6vw,112px)/1 Arial;letter-spacing:-.065em;margin:12px 0 19px}
 #voyage #gallery>div:first-of-type{position:static;text-shadow:0 2px 12px #000}
@@ -1168,19 +843,17 @@ body.cinema .coastChapter .sec-head{background:none;padding:0;gap:18px;align-ite
 body.cinema .coastChapter .sec-head[hidden]{display:none}
 body.cinema .coastChapter .idx{color:#ff9b8d;font:500 12px Arial;margin-top:8px}
 body.cinema .coastChapter h2{font-size:clamp(46px,6.2vw,112px);line-height:.98;letter-spacing:-.073em}
-body.cinema .coastChapter .glass,body.cinema #languages .glass,body.cinema #contact .glass{border:none;background:none;box-shadow:none;padding:0;backdrop-filter:none;transform:none;border-radius:0}
-body.cinema .projects-grid,body.cinema .svc-grid,body.cinema .work-panel{display:block}
-body.cinema .indexRow{border-top:1px solid #b4c9e64a;scroll-margin-top:100px}
-body.cinema .indexRow:last-child{border-bottom:1px solid #b4c9e64a}
+
+body .indexRow{border-top:1px solid #b4c9e64a;scroll-margin-top:100px}
+body .indexRow:last-child{border-bottom:1px solid #b4c9e64a}
 .lineTrigger{width:100%;border:none;cursor:pointer;background:none;color:#fff;display:flex;align-items:center;gap:20px;text-align:left;justify-content:space-between;padding:22px 0;font:400 clamp(19px,1.68vw,34px)/1.18 Arial;letter-spacing:-.035em;text-shadow:0 1px 6px #03070e;transition:color .25s,padding .35s}
 .lineTrigger small{font:500 10px Arial;text-transform:uppercase;letter-spacing:.13em;white-space:nowrap;color:#d6e3ef;margin-left:auto}
 .lineTrigger b{font:300 23px Arial;transition:transform .3s;color:#ff9a86}
-.lineTrigger:hover,.isOpen>.lineTrigger{color:#ffb5a6;padding-left:10px}
-.isOpen>.lineTrigger b{transform:rotate(45deg)}
-body.cinema .indexRow:not(.isOpen)>:nth-child(2){display:none}
-body.cinema .indexRow.isOpen>:nth-child(2){display:block;padding:4px 2px 32px;animation:enter .5s both}
-.indexRow .project-card>.plabel,.indexRow .project-card>.proj-title,.indexRow .project-card>.demo-toggle,.indexRow .svc-card>.svc-ico,.indexRow .svc-card>h3,.indexRow .work-item h3,.indexRow .work-item>.when,#services>.wrap>.app-cap{display:none}
-body.cinema .indexRow .demo-wrap.open{grid-template-rows:1fr}
+.lineTrigger:hover,[open]>.lineTrigger{color:#ffb5a6;padding-left:10px}
+[open]>.lineTrigger b{transform:rotate(45deg)}
+
+.indexRow[open]>div{display:block;padding:4px 2px 32px;animation:enter .5s both}
+
 body.cinema .avail-card{margin-top:34px}
 body.cinema .about-me{margin:0 0 42px}
 body.cinema .about-me p{font-size:clamp(16px,1.25vw,22px);line-height:1.62}
@@ -1208,19 +881,9 @@ body.cinema #contact .chips-center{gap:24px}
  #voyage #reel #gallery .micro{font-size:9px;letter-spacing:.07em}
  body.cinema #contact .chips-center{gap:12px}
 }
-</style>
-<style>
-body.cinema{--peach:#90eeff;--peach-soft:#a7f1ff;--lav:#9fc9ff}
-body.cinema #stats .stat b,body.cinema #voyage #passage span,body.cinema .coastChapter .idx,body.cinema #voyage #passage>small,body.cinema #voyage #reel #gallery .micro,body.cinema .lineTrigger b,body.cinema .lineTrigger:hover,body.cinema .isOpen .lineTrigger,body.cinema #contact em,body.cinema .svc-proof,body.cinema .plabel{color:#9aedff}
-body.cinema #passage span small{color:white}
-body.cinema #trail .here i,body.cinema .waves i{background:#9aedff}
-body.cinema #chapters a:first-child{ text-decoration-color:#9aedff}
 #reel #gallery .controls{position:static}
-</style>
-<style>
 body.cinema #mast.down{height:64px;background:linear-gradient(#010812f7,#030914c9 60%,transparent)}
-body.cinema .about-me>.plabel{display:none}
-body.cinema .indexRow.isOpen>.project-card{overflow:visible}
+
 body.cinema #services>.wrap>.avail-card{padding-top:20px}
 body.cinema #voyage #reel #gallery>div:first-of-type{max-width:76%}
 body.cinema #voyage #reel #gallery h3{font-weight:400}
@@ -1229,7 +892,7 @@ body.cinema #voyage #gallery .controls{position:static}
 body.cinema #voyage #gallery .controls button{color:#fff}
 body.cinema #voyage #gallery .controls button:hover{color:#06131d}
 body.cinema #stats .stat small{color:#fff}
-body.cinema .indexRow .work-item{border-bottom:none}
+
 body.cinema #contact{padding-bottom:8vh}
 @media(max-width:650px){
  body.cinema #voyage #reel #gallery{padding-bottom:7svh}
@@ -1238,13 +901,11 @@ body.cinema #contact{padding-bottom:8vh}
  body.cinema #voyage #reel #gallery .micro{letter-spacing:0}
  body.cinema #voyage #reel #gallery:after{top:11%}
  body.cinema #voyage #reel #gallery>div:first-of-type{max-width:70%}
- body.cinema .portfolioLine .lineTrigger small{display:none}
+ body .portfolioLine .lineTrigger small{display:none}
  body.cinema #contact h2{font-size:48px}
 }
-</style>
-<style>
 :root,body.cinema{--peach:#ffec52;--peach-soft:#fff176;--lav:#fdd54c;--gold:#ffeb3e;--halo:0 0 8px #ffdb003b,0 0 23px #ffbc002e,0 2px 5px #010712}
-body #stats .stat b,body.cinema #stats .stat b,body.cinema #voyage #passage span,body.cinema #voyage #passage>small,body.cinema .coastChapter .idx,body.cinema #voyage #reel #gallery .micro,body.cinema #contact em,body.cinema #contact .eyebrow,body.cinema .svc-proof,body.cinema .plabel,body.cinema .lineTrigger b,body.cinema .lineTrigger:hover,body.cinema .isOpen .lineTrigger,#trail a.here,body.cinema #chapters a:hover,body.cinema #chapters a:first-child,body.cinema .identity i,body.cinema #reel #story:hover,body.cinema .when,body.cinema .work-item .org{color:var(--gold);text-shadow:var(--halo)}
+body #stats .stat b,body.cinema #stats .stat b,body.cinema #voyage #passage span,body.cinema #voyage #passage>small,body.cinema .coastChapter .idx,body.cinema #voyage #reel #gallery .micro,body.cinema #contact em,body.cinema #contact .eyebrow,body .svc-proof,body.cinema .plabel,body .lineTrigger b,body .lineTrigger:hover,body details[open]>.lineTrigger,#trail a.here,body.cinema #chapters a:hover,body.cinema #chapters a:first-child,body.cinema #reel #story:hover,body .work-item .org{color:var(--gold);text-shadow:var(--halo)}
 body.cinema #stats .stat b{font-weight:500;letter-spacing:-.055em;text-shadow:0 0 10px #ffdc0038,0 0 32px #ffd00035}
 body.cinema .idx{font-weight:600}
 body.cinema #stats .stat small,body.cinema #voyage #passage span small{color:#fff;text-shadow:0 2px 6px #000}
@@ -1252,26 +913,22 @@ body.cinema #trail .here i,body.cinema #voyage .waves i,body.cinema #voyage .ava
 body.cinema #chapters a:first-child,body.cinema #chapters a:hover{ text-decoration-color:var(--gold)}
 body.cinema #voyage #reel .controls button:hover{background:var(--gold);box-shadow:0 0 15px #ffdb0044;border-color:var(--gold);color:#060d18}
 body.cinema #voyage #reel #gallery:after{color:#ffec66;text-shadow:var(--halo)}
-body.cinema .indexRow.isOpen{border-top-color:#ffed56aa}
+body .indexRow[open]{border-top-color:#ffed56aa}
 body.cinema #mast .talk:hover{color:#111; text-shadow:none;background:var(--gold)}
-body.cinema .lineTrigger:focus-visible,body.cinema a:focus-visible,body.cinema button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+body .lineTrigger:focus-visible,body.cinema a:focus-visible,body.cinema button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 body.cinema #reel .controls{position:static}
 body.cinema .about-me p{color:#f1f4ff}
 body.cinema .coastChapter .sec-head .idx{font-size:14px}
-</style>
-<style>
 body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:min(55vw,880px)!important;margin-left:auto!important;margin-right:5vw!important}
 body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21%,#02091245 32%,#020912df 55%,#020912b3)!important}
 @media(max-width:950px){
  body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:88vw!important;margin-inline:auto!important}
  body.cinema>section.coastChapter{background:linear-gradient(0deg,#020912d9,#020912cd 57%,#02091244)!important}
  body.cinema .coastChapter h2{font-size:clamp(38px,8vw,60px)}
- body.cinema .indexRow{scroll-margin-top:85px}
+ body .indexRow{scroll-margin-top:85px}
  body.cinema #voyage #reel #gallery>div:first-of-type{max-width:66%}
 }
-</style>
-<style>body.cinema #voyage #reel #gallery .micro{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 14px #070e17}body.cinema #voyage #reel{background:linear-gradient(transparent 55%,#03091799 73%,#020916ef)}body.cinema #projects h2{font-size:clamp(34px,5.15vw,86px)}</style>
-<style>
+body.cinema #voyage #reel #gallery .micro{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 14px #070e17}body.cinema #voyage #reel{background:linear-gradient(transparent 55%,#03091799 73%,#020916ef)}body.cinema #projects h2{font-size:clamp(34px,5.15vw,86px)}
 body:not(.cinema) #mast .talk{margin-left:auto}body .identity,.cinema #mast .identity{font:800 23px/1 Arial;letter-spacing:-.065em;color:white}
 body>.sound{position:fixed;z-index:92;right:3vw;bottom:max(12px,env(safe-area-inset-bottom));color:white;background:#030a16ad;border-radius:30px;padding:9px 15px;font:600 10px Arial;letter-spacing:.1em;text-transform:uppercase}
 body.cinema>.sound .waves i{background:#ffec52;box-shadow:0 0 7px #ffdf0055}
@@ -1282,8 +939,6 @@ body.cinema .coastChapter h2.depth,body.cinema #projects h2.depth,body.cinema #c
 
 body.cinema #contact h2.depth span[aria-hidden] em{color:inherit!important;text-shadow:none}
 @media(max-width:760px){body.cinema .coastChapter h2.depth,body.cinema #projects h2.depth,body.cinema #contact h2.depth{font-size:clamp(29px,7.1vw,46px)}}
-</style>
-<style>
 body.cinema #mast .identity{font:700 24px/1 Georgia,serif;letter-spacing:-.075em;text-shadow:0 2px 10px #020917}
 body.cinema #mast #links a{position:relative;letter-spacing:.14em;font-size:10px}
 body.cinema #links a:after{content:"";position:absolute;bottom:-7px;left:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .44s}
@@ -1302,15 +957,15 @@ body.cinema #voyage #reel #gallery h3,body.cinema .coastChapter h2.depth,body.ci
 body.cinema .coastChapter h2.depth{transform-origin:0 70%}
 body.cinema .coastChapter .sec-head{align-items:center;gap:1.35vw;margin-bottom:4vh}
 body.cinema .coastChapter .sec-head .idx{font:italic 17px Georgia,serif;margin:0;align-self:center}
-body.cinema .lineTrigger{position:relative;font:400 clamp(16px,1.43vw,29px)/1.25 Arial;letter-spacing:-.015em;gap:1.3vw;padding:clamp(17px,2.75vh,34px) 0}
-body.cinema .lineTrigger i{font:italic 14px Georgia;color:#c9d7edb3}
-body.cinema .lineTrigger b{width:26px;height:26px;flex:none;border:1px solid #fff7;border-radius:50%;display:grid;place-items:center;font:400 17px/1 Arial;transition:transform .38s,background .38s}
-body.cinema .lineTrigger:is(:hover,[aria-expanded=true]) b{color:#0c1523;background:var(--gold);border-color:transparent;text-shadow:none}
-body.cinema .lineTrigger small{font-size:9px;letter-spacing:.17em}
-body.cinema .lineTrigger:before{content:"";height:1px;position:absolute;bottom:-1px;left:0;right:0;background:linear-gradient(90deg,#ffe480,#ffe48044);transform:scaleX(0);transform-origin:left;transition:transform .55s}
-body.cinema .lineTrigger:is(:hover,[aria-expanded=true]):before{transform:scaleX(1)}
-body.cinema .lineTrigger span{transition:transform .4s}
-body.cinema .lineTrigger:hover span{transform:translateX(5px)}
+body .lineTrigger{position:relative;font:400 clamp(16px,1.43vw,29px)/1.25 Arial;letter-spacing:-.015em;gap:1.3vw;padding:clamp(17px,2.75vh,34px) 0}
+body .lineTrigger i{font:italic 14px Georgia;color:#c9d7edb3}
+body .lineTrigger b{width:26px;height:26px;flex:none;border:1px solid #fff7;border-radius:50%;display:grid;place-items:center;font:400 17px/1 Arial;transition:transform .38s,background .38s}
+body :is(.lineTrigger:hover,details[open]>.lineTrigger) b{color:#0c1523;background:var(--gold);border-color:transparent;text-shadow:none}
+body .lineTrigger small{font-size:9px;letter-spacing:.17em}
+body .lineTrigger:before{content:"";height:1px;position:absolute;bottom:-1px;left:0;right:0;background:linear-gradient(90deg,#ffe480,#ffe48044);transform:scaleX(0);transform-origin:left;transition:transform .55s}
+body :is(.lineTrigger:hover,details[open]>.lineTrigger):before{transform:scaleX(1)}
+body .lineTrigger span{transition:transform .4s}
+body .lineTrigger:hover span{transform:translateX(5px)}
 body.cinema #trail{bottom:2.6vh;left:4.7vw}
 body.cinema>.sound{bottom:max(2.3vh,env(safe-area-inset-bottom));right:4vw;background:linear-gradient(100deg,#040d1800,#040d189e);font:500 10px Arial;letter-spacing:.16em;text-shadow:0 1px 4px #000;gap:12px}
 body.cinema>.sound .waves{gap:2px}
@@ -1328,14 +983,12 @@ body.cinema #trail{gap:6px;bottom:1.5vh}
 body.cinema #trail i{width:12px}
 body.cinema #trail .here i{width:24px}
 body.cinema>.sound{bottom:max(1.5vh,env(safe-area-inset-bottom));right:2vw}
-body.cinema .lineTrigger{gap:12px}
+body .lineTrigger{gap:12px}
 body.cinema .coastChapter .sec-head{gap:13px}
 body.cinema #voyage #reel #gallery h3,body.cinema .coastChapter h2.depth,body.cinema #projects h2.depth,body.cinema #contact h2.depth{font-size:clamp(29px,8vw,55px)}
 }
-@media(max-width:620px){body.cinema #voyage #chapters{display:none}body.cinema #voyage .base .more{left:5vw;transform:none}body.cinema .lineTrigger i{font-size:12px}}
+@media(max-width:620px){body.cinema #voyage #chapters{display:none}body.cinema #voyage .base .more{left:5vw;transform:none}body .lineTrigger i{font-size:12px}}
 @media(max-height:560px) and (orientation:landscape){body.cinema #voyage #intro .roles{display:none}body.cinema #voyage #intro{top:21%}body.cinema #voyage #intro h1{font-size:7vh}}
-</style>
-<style>
 body.cinema section.coastChapter .sec-head h2.depth,body.cinema section#projects .sec-head h2.depth{
  font:400 clamp(42px,5.95vw,108px)/1.05 Arial,sans-serif;letter-spacing:-.066em;
  color:white;text-shadow:0 3px 12px #010511cc;transform:none;transform-style:flat}
@@ -1348,16 +1001,12 @@ body.cinema #contact h2.depth{transform:none}
  body.cinema .coastChapter .sec-head{gap:14px}
  body.cinema .coastChapter .sec-head .idx{margin-top:.3em}
 }
-</style>
-<style>body #contact .chips-center a[href^="mailto:"]{overflow-wrap:anywhere;max-width:100%}</style>
-<style>
+body #contact .chips-center a[href^="mailto:"]{overflow-wrap:anywhere;max-width:100%}
 #projects .petRoomLink{display:flex;align-items:center;gap:18px;padding:18px 0;color:#fff6de;font:400 clamp(23px,2.1vw,39px)/1.15 Georgia;letter-spacing:-.035em;border-top:1px solid #ffde9357;text-decoration:none}
 #projects .petRoomLink .seal{color:#ffe98c;transform:rotate(-13deg);transition:transform .45s}
 #projects .petRoomLink:hover .seal{transform:scale(1.14) rotate(8deg)}
 #projects .petRoomLink small{display:block;margin-top:5px;color:#dddcea;font:14px/1.4 Arial;letter-spacing:.01em}
 #projects .petRoomLink strong{margin-left:auto;color:#ffe87c;font:500 15px Arial;letter-spacing:.02em}
-</style>
-<style>
 #gallery [hidden],body:not(.has-dancer) #movePet,#wingLink[hidden],body:not(.cinema) #wingLink{display:none!important}
 #wingLink{position:absolute;z-index:3;left:73%;top:25%;width:18%;height:22%;display:grid;place-items:center;align-items:end;text-decoration:none}
 #wingLink span{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;color:#fff2aa;letter-spacing:.06em;font:500 13px Arial;text-shadow:0 2px 6px #041431}
@@ -1446,17 +1095,15 @@ html:has(#photoView[open]){overflow:hidden}
 @media(max-width:900px){#mktWrap .socialReels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#mktWrap .socialReels{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 12px}body #contact .emailPair{margin-bottom:11px;gap:1px 17px}body.cinema #contact .chips-center{gap:4px 15px}#mktWrap .still span{font-size:15px}.shotNav,#photoView button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#mktWrap .still:hover img{transform:none}}
-</style>
-<style>
 body #mast .identity{font:700 24px/1 Georgia,serif;letter-spacing:-.075em}
 .identity .litC{color:#ffea48!important;text-shadow:0 0 12px #ffdc474c}
 body>.sound{min-height:42px}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #ffec6a;outline-offset:4px}
 body.stillMode{background:#070917;color:#fff8ef}
-.stillMode .reveal{opacity:1!important;transform:none!important}
+
 .stillMode #shore{padding:0;height:100vh;height:100svh;min-height:520px;isolation:isolate;align-items:start;background:#080917}
 .stillMode #vista{animation:none;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;height:56.25vw;aspect-ratio:auto;background:url('./stills/intro.png') center/contain no-repeat;z-index:-3;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 89%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 89%,transparent)}
 .stillMode #shore:before{background:linear-gradient(90deg,#03051966,transparent 47%),linear-gradient(180deg,#04041292,transparent 31%,transparent 70%,#030511ca)}
-.stillMode #embers,.stillMode #lamp,.stillMode #intro .look{display:none}
+
 .stillMode #intro{position:absolute;top:16%;left:5vw;color:white;text-shadow:0 2px 9px #030618;margin:0;animation:none}
 .stillMode #intro .micro{font:500 10px/1.5 Arial;letter-spacing:.13em}
 .stillMode #intro h1{font:400 min(4.5vw,7.6vh)/.96 Georgia,serif;letter-spacing:-.052em;margin:1.7vh 0;text-transform:none}
@@ -1509,8 +1156,6 @@ body.stillMode #gallery a,body.stillMode #gallery #story{display:inline-flex;ali
  .stillMode #intro .roles{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.stillMode *{animation:none!important;transition:none!important}}
-
-</style><style>
 /* The viewport, animated canvas, and text each have a distinct paint layer. */
 html{background:#091525;color-scheme:only dark}
 body.cinema{isolation:isolate;background:#091525}
@@ -1538,6 +1183,31 @@ body.cinema .sculpt{background:transparent!important}
  body.cinema #passage strong{margin:6px 0 12px}
 }
 
+/* Native disclosures keep the same content accessible with or without the 3D renderer. */
+summary.lineTrigger{list-style:none}
+summary.lineTrigger::-webkit-details-marker{display:none}
+summary.lineTrigger:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.indexRow[open]>.lineTrigger{color:var(--gold);text-shadow:var(--halo)}
+.indexRow[open]>.lineTrigger b{transform:rotate(45deg)}
+.indexRow .lineTrigger span{min-width:0;overflow-wrap:anywhere}
+.indexRow .lineTrigger small{flex-shrink:0}
+.indexRow .lineTrigger span+small{margin-left:auto}
+.panel{position:relative}
+body.stillMode{--sans:Arial,sans-serif;--serif:Georgia,serif;--muted:#d9e4f4}
+.stillMode .coastChapter .wrap,.stillMode #languages .wrap{max-width:980px}
+.stillMode .sec-head{gap:18px;align-items:flex-start}
+.stillMode .sec-head h2{font:400 clamp(36px,5.5vw,82px)/1.02 Georgia,serif;letter-spacing:-.055em}
+.stillMode .sec-head .idx{color:var(--gold);font:600 12px Arial;margin-top:8px}
+.stillMode #contact{display:flex;align-items:end;min-height:80svh;padding:10vh 0}
+.stillMode .avail-card{margin-top:34px}
+.stillMode #mast{font:500 10px Arial;text-transform:uppercase;letter-spacing:.12em;height:76px}
+.stillMode #mast .talk{padding:0;border:none}
+@media(max-width:620px){
+ .indexRow.jobLine .lineTrigger small{white-space:normal;max-width:30%;text-align:right}
+ .indexRow .lineTrigger{gap:10px}
+ .stillMode .sec-head{gap:10px}
+}
+
 </style>
 </head><body class="stillMode"><script>
 window.showCoastStill=function(){
@@ -1558,11 +1228,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchPara
 <div class="flightPath"><script>
 if(document.body.classList.contains('cinema'))document.currentScript.parentNode.id='voyage'
 </script><header id="shore">
-<div id="vista"><div id="lamp"></div></div><canvas id="embers" aria-hidden="true"></canvas>
+<div id="vista" aria-hidden="true"></div>
 <a id="wingLink" href="https://pets.mariahfiby.com/#aurora" aria-label="Meet Aurora in 3D"><span>Meet Aurora ↗</span></a><div id="intro"><div class="micro available">Mariah Fiby Clado   /   Portfolio</div>
 <h1>I build worlds<br>people <em>return to.</em></h1>
 <div class="roles">I work in sales and operations, and build games with my partner at STS Studio.</div>
-<a class="look" href="#projects">Explore my work <span>↓</span></a></div>
+</div>
 <div class="base">
 <div class="clock"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 21Q2 12 2 9a8 8 0 1 1 16 0q0 3-8 12Z"/><circle cx="10" cy="9" r="3"/></svg>Philippines <time></time></div>
 <a href="#stats" class="more micro"><svg width="15" height="25" viewBox="0 0 15 25" stroke="currentColor" fill="none"><path d="M7.5 0v23m-6-7 6 7 6-7"/></svg>Scroll to explore</a>
@@ -1570,7 +1240,7 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
 </div></header></div>
 <section id="stats">
   <div class="wrap">
-    <div class="stat-band reveal">
+    <div class="stat-band">
       <div class="stat">
         <b>$379K</b>
         <small>Attributed sales<br>through direct engagement</small>
@@ -1592,26 +1262,19 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
 </section>
 
 <!-- ============ PROJECTS & SAMPLE WORKS ============ -->
-<section id="projects">
+<section id="projects" class="coastChapter">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="idx">01</span>
-      <h2>Selected work</h2>
-    </div>
+    <div class="sec-head"><span class="idx">03</span><h2>Projects &amp; demos</h2></div>
     <div id="gallery" aria-label="Featured work"><div aria-live="polite"><span class="micro"></span><h3></h3><button id="story">Read case study ↗</button><a href="https://pets.mariahfiby.com/#flamingo" id="explorePets">Explore all 17 pets ↗</a><button id="movePet" hidden>Play runway</button><a href="https://galaclient.com/" id="galaLink" target="_blank" rel="noopener" hidden>Visit Gala Client ↗</a></div><div class="controls"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div>
 
     <a class="petRoomLink" href="https://pets.mariahfiby.com/"><span class="seal"><svg viewBox="0 0 48 48" width="36" height="36" fill="currentColor" aria-hidden="true"><ellipse cx="17" cy="11" rx="4" ry="6" transform="rotate(-12 17 11)"/><ellipse cx="30" cy="10" rx="4" ry="6" transform="rotate(12 30 10)"/><ellipse cx="8" cy="21" rx="3.6" ry="5" transform="rotate(-25 8 21)"/><ellipse cx="39" cy="20" rx="3.6" ry="5" transform="rotate(25 39 20)"/><path d="M23 19C16 19 7 31 10 37S19 38 24 38 35 43 38 36 30 19 23 19"/></svg></span><span>3D Pets<small>Personal projects · 17 interactive models</small></span><strong>Enter</strong></a>
     <div class="projects-grid">
-      <div class="glass panel project-card flagship reveal">
-        <span class="plabel">Game studio · Flagship</span>
-        <h3 class="proj-title">STS Studio</h3>
-        <p>The studio my partner and I run. We make games, run servers, and build the tools around them. I handle the builds, the systems, and the day-to-day that keeps it all moving.</p>
-        <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="stsWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>What we're building</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="stsWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">01</i><span>STS Studio</span><small>Studio</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>The studio my partner and I run. We make games, run servers, and build the tools around them. I handle the builds, the systems, and the day-to-day that keeps it all moving.</p>
+
+        <div id="stsWrap">
           <div class="demo-inner">
             <div class="sts-lineup">
 
@@ -1635,7 +1298,7 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
                   <div class="lu-partners">
                     <a href="https://discord.gg/FxBuh4D7r" target="_blank" rel="noopener">HyadesMC</a><a href="https://discord.gg/craftport" target="_blank" rel="noopener">CraftPort</a><a href="https://discord.gg/BTPdHmFtn" target="_blank" rel="noopener">BlockBusterMC</a><a class="host" href="https://www.beaconhosting.org/" target="_blank" rel="noopener" title="Developer Infrastructure Without the Complexity">Beacon Hosting · Host</a>
                   </div>
-                  
+
                   <a class="lu-site" href="https://galaclient.com" target="_blank" rel="noopener">Visit Gala Client ↗</a>
                 </div>
               </div>
@@ -1658,18 +1321,15 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass panel project-card reveal">
-        <span class="plabel">Web app · On-going project</span>
-        <h3 class="proj-title">STS Studio CRM</h3>
-        <p>A community CRM we are building for the studio: one inbox for every platform, player profiles, live game status, marketing, and analytics.</p>
-        <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="crmWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Live demo</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="crmWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">02</i><span>STS Studio CRM</span><small>Web app</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>A community CRM we are building for the studio: one inbox for every platform, player profiles, live game status, marketing, and analytics.</p>
+
+        <div id="crmWrap">
           <div class="demo-inner">
             <div class="crm-frame-wrap">
               <iframe id="crmFrame" title="STS Studio CRM live demo"></iframe>
@@ -1677,18 +1337,15 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
             <button class="proj-link" id="crmFullscreen" type="button" style="display:inline-block;margin-top:14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:0.85rem;font-weight:600;padding:0;">Open full screen ↗</button>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass panel project-card reveal">
-        <span class="plabel">Web app · Live · Sales operations</span>
-        <h3 class="proj-title">Bridgepoint</h3>
-        <p>A full team reporting app I designed and shipped for an agency's sales team: name-based logins with role permissions, a weekly sales tracker, submitted reports with automatic commission/salary, a management view, and built-in team chat — all syncing live across devices. Live at <a class="proj-link" style="margin:0;" href="https://bridgepoint.mariahfiby.com" target="_blank" rel="noopener">bridgepoint.mariahfiby.com&nbsp;↗</a></p>
-        <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="bpWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Live demo</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="bpWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">03</i><span>Bridgepoint</span><small>Web app</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>A full team reporting app I designed and shipped for an agency's sales team: name-based logins with role permissions, a weekly sales tracker, submitted reports with automatic commission/salary, a management view, and built-in team chat — all syncing live across devices. Live at <a class="proj-link" style="margin:0;" href="https://bridgepoint.mariahfiby.com" target="_blank" rel="noopener">bridgepoint.mariahfiby.com&nbsp;↗</a></p>
+
+        <div id="bpWrap">
           <div class="demo-inner">
             <div class="crm-frame-wrap">
               <iframe loading="lazy" srcdoc="<!DOCTYPE html>
@@ -2161,7 +1818,7 @@ if(document.body.classList.contains('cinema'))document.currentScript.parentNode.
           <span class=&quot;pd-main&quot;>Upload an image</span>
           <span class=&quot;pd-sub&quot;>QR code or wallet screenshot</span>
         </div>
-        <img loading="lazy" decoding="async" id=&quot;payImgPreview&quot; hidden alt=&quot;Payment image preview&quot;>
+        <img loading=&quot;lazy&quot; decoding=&quot;async&quot; id=&quot;payImgPreview&quot; hidden alt=&quot;Payment image preview&quot;>
 
         <div class=&quot;pay-field&quot;>
           <label class=&quot;fld&quot; for=&quot;walletAddr&quot;>Wallet address</label>
@@ -2352,151 +2009,23 @@ $(&quot;#chatClose&quot;).onclick=()=>{chatOpen=false;$(&quot;#chatPanel&quot;).
 $(&quot;#configWarn&quot;).style.display=&quot;none&quot;;$(&quot;#authView&quot;).style.display=&quot;flex&quot;;
 
 </script>
-<style>
-body.cinema #voyage{height:832svh}
-body.cinema #mast.down{background:linear-gradient(#020813ef,#040b1594,transparent);backdrop-filter:none}
-body.cinema #mast{height:76px}
-.cinema #mast a{text-shadow:0 2px 5px #000}
-body.cinema #voyage #reel{padding:0;background:linear-gradient(0deg,#020814ed,transparent 29%);display:block}
-#voyage #reel #gallery{width:100%;height:100%;display:flex;justify-content:space-between;align-items:flex-end;padding:0 6vw 7svh;overflow:hidden;position:relative;gap:14px}
-#voyage #reel #gallery img{display:none}
-#voyage #reel #gallery:after{top:14%;bottom:auto;left:6%;font:500 11px Arial;letter-spacing:.22em;color:#fff;display:block;content:'03   /   SELECTED WORK'}
-#voyage #reel #gallery h3{font:400 clamp(44px,6vw,112px)/1 Arial;letter-spacing:-.065em;margin:12px 0 19px}
-#voyage #gallery>div:first-of-type{position:static;text-shadow:0 2px 12px #000}
-#voyage #reel .controls button{border-radius:50%;border-color:#ffffff8c;background:#09131f80;transition:background .3s}
-#voyage #reel .controls button:hover{background:white;color:#000}
-#voyage #reel .micro{color:#ffb6a7}
-body.cinema #stats{padding:9svh 0;background:none}
-body.cinema #stats .stat-band{background:linear-gradient(90deg,#020917dc,#05101af5,#020917dc)!important;border:solid #ffffff38!important;border-width:1px 0!important;border-radius:0}
-body.cinema>section.coastChapter,body.cinema>section#languages{background:linear-gradient(90deg,transparent 16%,#02091438 32%,#020912de 56%,#020912c9);min-height:93svh;padding:12vh 0;display:flex;align-items:center;scroll-margin-top:0}
-body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:min(55vw,850px);margin:0 5vw 0 auto;padding:0}
-body.cinema .coastChapter>.wrap{transform:perspective(1300px) translateY(calc(var(--arrival,0)*45px)) rotateY(calc(var(--arrival,0)*-14deg));transform-origin:100% 50%;opacity:calc(1 - var(--arrival,0)*.95)}
-body.cinema .coastChapter .sec-head{background:none;padding:0;gap:18px;align-items:flex-start;margin-bottom:5vh}
-body.cinema .coastChapter .sec-head[hidden]{display:none}
-body.cinema .coastChapter .idx{color:#ff9b8d;font:500 12px Arial;margin-top:8px}
-body.cinema .coastChapter h2{font-size:clamp(46px,6.2vw,112px);line-height:.98;letter-spacing:-.073em}
-body.cinema .coastChapter .glass,body.cinema #languages .glass,body.cinema #contact .glass{border:none;background:none;box-shadow:none;padding:0;backdrop-filter:none;transform:none;border-radius:0}
-body.cinema .projects-grid,body.cinema .svc-grid,body.cinema .work-panel{display:block}
-body.cinema .indexRow{border-top:1px solid #b4c9e64a;scroll-margin-top:100px}
-body.cinema .indexRow:last-child{border-bottom:1px solid #b4c9e64a}
-.lineTrigger{width:100%;border:none;cursor:pointer;background:none;color:#fff;display:flex;align-items:center;gap:20px;text-align:left;justify-content:space-between;padding:22px 0;font:400 clamp(19px,1.68vw,34px)/1.18 Arial;letter-spacing:-.035em;text-shadow:0 1px 6px #03070e;transition:color .25s,padding .35s}
-.lineTrigger small{font:500 10px Arial;text-transform:uppercase;letter-spacing:.13em;white-space:nowrap;color:#d6e3ef;margin-left:auto}
-.lineTrigger b{font:300 23px Arial;transition:transform .3s;color:#ff9a86}
-.lineTrigger:hover,.isOpen>.lineTrigger{color:#ffb5a6;padding-left:10px}
-.isOpen>.lineTrigger b{transform:rotate(45deg)}
-body.cinema .indexRow:not(.isOpen)>:nth-child(2){display:none}
-body.cinema .indexRow.isOpen>:nth-child(2){display:block;padding:4px 2px 32px;animation:enter .5s both}
-.indexRow .project-card>.plabel,.indexRow .project-card>.proj-title,.indexRow .project-card>.demo-toggle,.indexRow .svc-card>.svc-ico,.indexRow .svc-card>h3,.indexRow .work-item h3,.indexRow .work-item>.when,#services>.wrap>.app-cap{display:none}
-body.cinema .indexRow .demo-wrap.open{grid-template-rows:1fr}
-body.cinema .avail-card{margin-top:34px}
-body.cinema .about-me{margin:0 0 42px}
-body.cinema .about-me p{font-size:clamp(16px,1.25vw,22px);line-height:1.62}
-body.cinema>section#languages{min-height:0;padding:0 0 8vh}
-body.cinema #contact{min-height:100svh;align-items:flex-end;background:linear-gradient(transparent 36%,#02081542 48%,#020714ed 89%);padding:10vh 0}
-body.cinema #contact h2{font:400 clamp(58px,7vw,138px)/1 Arial;letter-spacing:-.075em}
-body.cinema #contact .chip{background:none;border:none;border-bottom:1px solid #ffffff66;border-radius:0;padding:7px 0}
-body.cinema #contact .chips-center{gap:24px}
-#trail{position:fixed;left:3vw;bottom:5vh;z-index:21;display:flex;gap:13px}
-#trail[hidden]{display:none}
-#trail a{font:12px Arial;letter-spacing:.08em;text-shadow:0 1px 5px black;color:#eaf0ff;padding:8px 4px}
-#trail i{display:block;height:2px;background:#fff8;width:18px;margin-bottom:9px;transition:.45s}
-#trail .here i{width:46px;background:#ff6958}
-#trail .here{color:white}
-@media(max-width:900px){
- body.cinema>section.coastChapter,body.cinema>section#languages{background:linear-gradient(0deg,#010816d9,#030917ce 58%,#02091440);padding:24vh 0 8vh;min-height:90svh;align-items:flex-end}
- body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:88vw;margin:0 auto}
- body.cinema>section#languages{min-height:0;background:#020917c9;padding:4vh 0}
- #trail{display:none}
- .lineTrigger{padding:17px 0;gap:10px}
- .lineTrigger small{font-size:9px}
- #voyage #reel #gallery h3{font-size:clamp(29px,7.5vw,50px)}
- #voyage #reel #gallery{padding:0 5vw 9vh}
- #voyage #reel #gallery .controls button{width:38px;height:38px}
- #voyage #reel #gallery .micro{font-size:9px;letter-spacing:.07em}
- body.cinema #contact .chips-center{gap:12px}
-}
-</style>
-
-<style>
-body.cinema{--peach:#90eeff;--peach-soft:#a7f1ff;--lav:#9fc9ff}
-body.cinema #stats .stat b,body.cinema #voyage #passage span,body.cinema .coastChapter .idx,body.cinema #voyage #passage>small,body.cinema #voyage #reel #gallery .micro,body.cinema .lineTrigger b,body.cinema .lineTrigger:hover,body.cinema .isOpen .lineTrigger,body.cinema #contact em,body.cinema .svc-proof,body.cinema .plabel{color:#9aedff}
-body.cinema #passage span small{color:white}
-body.cinema #trail .here i,body.cinema .waves i{background:#9aedff}
-body.cinema #chapters a:first-child{ text-decoration-color:#9aedff}
-#reel #gallery .controls{position:static}
-</style>
-<style>
-body.cinema #mast.down{height:64px;background:linear-gradient(#010812f7,#030914c9 60%,transparent)}
-body.cinema .about-me>.plabel{display:none}
-body.cinema .indexRow.isOpen>.project-card{overflow:visible}
-body.cinema #services>.wrap>.avail-card{padding-top:20px}
-body.cinema #voyage #reel #gallery>div:first-of-type{max-width:76%}
-body.cinema #voyage #reel #gallery h3{font-weight:400}
-body.cinema #voyage #reel #gallery:after{font-size:10px}
-body.cinema #voyage #gallery .controls{position:static}
-body.cinema #voyage #gallery .controls button{color:#fff}
-body.cinema #voyage #gallery .controls button:hover{color:#06131d}
-body.cinema #stats .stat small{color:#fff}
-body.cinema .indexRow .work-item{border-bottom:none}
-body.cinema #contact{padding-bottom:8vh}
-@media(max-width:650px){
- body.cinema #voyage #reel #gallery{padding-bottom:7svh}
- body.cinema #voyage #reel #gallery h3{font-size:clamp(26px,7.4vw,42px)}
- body.cinema #voyage #reel #gallery .controls{gap:5px}
- body.cinema #voyage #reel #gallery .micro{letter-spacing:0}
- body.cinema #voyage #reel #gallery:after{top:11%}
- body.cinema #voyage #reel #gallery>div:first-of-type{max-width:70%}
- body.cinema .portfolioLine .lineTrigger small{display:none}
- body.cinema #contact h2{font-size:48px}
-}
-</style><style>
-:root,body.cinema{--peach:#ffec52;--peach-soft:#fff176;--lav:#fdd54c;--gold:#ffeb3e;--halo:0 0 8px #ffdb003b,0 0 23px #ffbc002e,0 2px 5px #010712}
-body #stats .stat b,body.cinema #stats .stat b,body.cinema #voyage #passage span,body.cinema #voyage #passage>small,body.cinema .coastChapter .idx,body.cinema #voyage #reel #gallery .micro,body.cinema #contact em,body.cinema #contact .eyebrow,body.cinema .svc-proof,body.cinema .plabel,body.cinema .lineTrigger b,body.cinema .lineTrigger:hover,body.cinema .isOpen .lineTrigger,#trail a.here,body.cinema #chapters a:hover,body.cinema #chapters a:first-child,body.cinema .identity i,body.cinema #reel #story:hover,body.cinema .when,body.cinema .work-item .org{color:var(--gold);text-shadow:var(--halo)}
-body.cinema #stats .stat b{font-weight:500;letter-spacing:-.055em;text-shadow:0 0 10px #ffdc0038,0 0 32px #ffd00035}
-body.cinema .idx{font-weight:600}
-body.cinema #stats .stat small,body.cinema #voyage #passage span small{color:#fff;text-shadow:0 2px 6px #000}
-body.cinema #trail .here i,body.cinema #voyage .waves i,body.cinema #voyage .available:before,body.cinema #rightNote:after{background:var(--gold);box-shadow:0 0 8px #ffdb0085}
-body.cinema #chapters a:first-child,body.cinema #chapters a:hover{ text-decoration-color:var(--gold)}
-body.cinema #voyage #reel .controls button:hover{background:var(--gold);box-shadow:0 0 15px #ffdb0044;border-color:var(--gold);color:#060d18}
-body.cinema #voyage #reel #gallery:after{color:#ffec66;text-shadow:var(--halo)}
-body.cinema .indexRow.isOpen{border-top-color:#ffed56aa}
-body.cinema #mast .talk:hover{color:#111; text-shadow:none;background:var(--gold)}
-body.cinema .lineTrigger:focus-visible,body.cinema a:focus-visible,body.cinema button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-body.cinema #reel .controls{position:static}
-body.cinema .about-me p{color:#f1f4ff}
-body.cinema .coastChapter .sec-head .idx{font-size:14px}
-</style>
-<style>
-body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:min(55vw,880px)!important;margin-left:auto!important;margin-right:5vw!important}
-body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21%,#02091245 32%,#020912df 55%,#020912b3)!important}
-@media(max-width:950px){
- body.cinema>section.coastChapter>.wrap,body.cinema>section#languages>.wrap{width:88vw!important;margin-inline:auto!important}
- body.cinema>section.coastChapter{background:linear-gradient(0deg,#020912d9,#020912cd 57%,#02091244)!important}
- body.cinema .coastChapter h2{font-size:clamp(38px,8vw,60px)}
- body.cinema .indexRow{scroll-margin-top:85px}
- body.cinema #voyage #reel #gallery>div:first-of-type{max-width:66%}
-}
-</style><style>body.cinema #voyage #reel #gallery .micro{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 14px #070e17}body.cinema #voyage #reel{background:linear-gradient(transparent 55%,#03091799 73%,#020916ef)}body.cinema #projects h2{font-size:clamp(34px,5.15vw,86px)}</style>
 </body>
 </html>
-" title="Bridgepoint interactive demo" loading="lazy"></iframe>
+" title="Bridgepoint interactive demo"></iframe>
             </div>
             <p class="app-cap" style="margin-top:12px">Interactive demo with sample data — sign in as Sam (assistant) or Riley (management), any password. The live version connects to a real database.</p>
             <a class="proj-link" href="https://bridgepoint.mariahfiby.com" target="_blank" rel="noopener" style="margin-top:6px;">Open the live app ↗</a>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass panel project-card reveal">
-        <span class="plabel">Work sample · Game development</span>
-        <h3 class="proj-title">Builds &amp; Scriptings</h3>
-        <p>Environment builds and gameplay systems for our Roblox game, modelled in Blender and scripted in Luau inside Roblox Studio.</p>
-        <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="buildWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>View sample</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="buildWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">04</i><span>Game builds &amp; scripts</span><small>Game design</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>Environment builds and gameplay systems for our Roblox game, modelled in Blender and scripted in Luau inside Roblox Studio.</p>
+
+        <div id="buildWrap">
           <div class="demo-inner">
             <div class="macbook">
               <div class="mb-lid">
@@ -2530,18 +2059,15 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
             <p class="mb-caption" id="mbCaption">Roblox · In development</p>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass panel project-card reveal">
-        <span class="plabel">Web app · Sample</span>
-        <h3 class="proj-title">Salary Tracker</h3>
-        <p>An interactive income tracker with live monthly totals and a visual breakdown.</p>
-        <button class="demo-toggle" id="demoToggle" type="button" aria-expanded="false" aria-controls="demoWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Live demo</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="demoWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">05</i><span>Salary tracker</span><small>Web app</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>An interactive income tracker with live monthly totals and a visual breakdown.</p>
+
+        <div id="demoWrap">
           <div class="demo-inner">
             <div class="tk-stats" id="tkStats"></div>
             <div class="tk-chart" id="tkChart"></div>
@@ -2554,48 +2080,39 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
             <div class="tk-list" id="tkList"></div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass panel project-card reveal">
-        <span class="plabel">Work sample · Social media</span>
-        <h3 class="proj-title">Social Medias</h3>
-        <p>Roblox stories on TikTok and Minecraft reels on Instagram, including the Gala Client name change.</p>
-        <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="mktWrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>View sample</span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="demo-wrap" id="mktWrap">
+      <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">06</i><span>Social Medias</span><small>TikTok &amp; Instagram</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>Roblox stories on TikTok and Minecraft reels on Instagram, including the Gala Client name change.</p>
+
+        <div id="mktWrap">
           <div class="demo-inner">
             <div class="socialReels"><a href="./social/guardian-angel.png" class="still"><img src="./social/guardian-angel.png" loading="lazy" decoding="async" alt="Roblox character with a halo and white wings"><span>Guardian angel</span><small>TikTok</small></a><a href="./social/twelve-years.png" class="still"><img src="./social/twelve-years.png" loading="lazy" decoding="async" alt="Opening title of the Roblox story about the end of the world"><span>12 years ago</span><small>TikTok</small></a><a href="./social/gala-client.png" class="still"><img src="./social/gala-client.png" loading="lazy" decoding="async" alt="Gala Client name change over Minecraft gameplay"><span>Gala Client</span><small>Instagram</small></a><a href="./social/bedrock.png" class="still"><img src="./social/bedrock.png" loading="lazy" decoding="async" alt="Minecraft title above the clouds in a Bedrock Edition reel"><span>Bedrock Edition</span><small>Instagram</small></a><a href="./social/character.jpg" class="still"><img src="./social/character.jpg" loading="lazy" decoding="async" alt="STS Studio character in amber light"><span>Character reveal</span><small>TikTok</small></a></div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
 
 <!-- ============ CASE STUDY ============ -->
-<section id="casestudy">
+<section id="casestudy" class="coastChapter">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="idx">02</span>
-      <h2>Case Studies</h2>
-    </div>
+    <div class="sec-head"><span class="idx">04</span><h2>Case studies</h2></div>
 
     <div class="projects-grid">
 
-    <div class="glass panel project-card reveal">
-      <span class="plabel">Case study 01 · Studio</span>
-      <h3 class="proj-title">Building STS Studio From Scratch</h3>
-      <p>How two people built a working game studio: a Roblox city in development, a cross-platform Minecraft launcher, and the tools and partnerships holding both together.</p>
-      <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="csStudioWrap">
-        <span class="live-dot green" aria-hidden="true"></span>
-        <span>Read case study</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="demo-wrap" id="csStudioWrap">
+    <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">01</i><span>Building STS Studio from scratch</span><small>Studio</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>How two people built a working game studio: a Roblox city in development, a cross-platform Minecraft launcher, and the tools and partnerships holding both together.</p>
+
+      <div id="csStudioWrap">
         <div class="demo-inner">
 
           <div class="imac">
@@ -2721,17 +2238,14 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 
         </div>
       </div>
-    </div>
-    <div class="glass panel project-card reveal">
-      <span class="plabel">Case study 02 · Product</span>
-      <h3 class="proj-title">Gala Client</h3>
-      <p>How we took our Minecraft launcher from idea to a running product.</p>
-      <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="csGalaWrap">
-        <span class="live-dot green" aria-hidden="true"></span>
-        <span>Read case study</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="demo-wrap" id="csGalaWrap">
+        </div>
+      </details>
+    <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">02</i><span>Gala Client · Minecraft Java &amp; Bedrock</span><small>Product</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>How we took our Minecraft launcher from idea to a running product.</p>
+
+      <div id="csGalaWrap">
         <div class="demo-inner">
 
           <div class="imac">
@@ -2765,18 +2279,15 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 
         </div>
       </div>
-    </div>
+        </div>
+      </details>
 
-    <div class="glass panel project-card reveal">
-      <span class="plabel">Case study 03 · Sales</span>
-      <h3 class="proj-title">Closing $379K Through Personalized Sales Conversations</h3>
-      <p>A look at how high-touch, personalized selling turned a high-volume inbox into repeat revenue and long-term accounts.</p>
-      <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="csRetentionWrap">
-        <span class="live-dot green" aria-hidden="true"></span>
-        <span>Read case study</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="demo-wrap" id="csRetentionWrap">
+    <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">03</i><span>How I closed $379K in sales</span><small>Sales</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>A look at how high-touch, personalized selling turned a high-volume inbox into repeat revenue and long-term accounts.</p>
+
+      <div id="csRetentionWrap">
         <div class="demo-inner">
 
           <div class="imac">
@@ -2849,18 +2360,15 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 
         </div>
       </div>
-    </div>
+        </div>
+      </details>
 
-    <div class="glass panel project-card reveal">
-      <span class="plabel">Case study 04 · Community</span>
-      <h3 class="proj-title">Running a 4000+ Member Minecraft Community</h3>
-      <p>How I run player support, staff and events for BreezeMC, our cross-play Lifesteal network across three regions.</p>
-      <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="csBreezeWrap">
-        <span class="live-dot green" aria-hidden="true"></span>
-        <span>Read case study</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="demo-wrap" id="csBreezeWrap">
+    <details class="indexRow portfolioLine" name="portfolio">
+        <summary class="lineTrigger"><i aria-hidden="true">04</i><span>Running a community of 4,000+ players</span><small>Community</small><b aria-hidden="true">+</b></summary>
+        <div class="project-body">
+          <p>How I run player support, staff and events for BreezeMC, our cross-play Lifesteal network across three regions.</p>
+
+      <div id="csBreezeWrap">
         <div class="demo-inner">
 
           <div class="imac">
@@ -3002,29 +2510,25 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 
         </div>
       </div>
-    </div>
+        </div>
+      </details>
 
     </div>
   </div>
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section id="services">
+<section id="services" class="coastChapter">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="idx">03</span>
-      <h2>What I can do for you</h2>
-    </div>
-    <p class="app-cap reveal">Five ways I can plug into your team, depending on what you need.</p>
+    <div class="sec-head"><span class="idx">05</span><h2>What I do</h2></div>
+
 
     <div class="svc-grid">
 
-      <div class="glass lift panel svc-card reveal">
-        <span class="svc-ico" style="--sv:#FFA96B">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </span>
-        <h3>Sales &amp; Account Management</h3>
-        <p>The work I did at CSO Management: opening the conversation, closing it, and keeping the customer coming back.</p>
+      <details class="indexRow skillLine" name="portfolio">
+        <summary class="lineTrigger"><span>Sales &amp; Account Management</span><b aria-hidden="true">+</b></summary>
+        <div class="service-body">
+          <p>The work I did at CSO Management: opening the conversation, closing it, and keeping the customer coming back.</p>
         <span class="svc-proof">$379K closed · CSO Management</span>
         <ul class="svc-list">
           <li>Inbound &amp; outbound sales conversations</li>
@@ -3034,14 +2538,13 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
           <li>Upselling and repeat-purchase strategy</li>
           <li>Account records, notes, and reporting</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass lift panel svc-card reveal">
-        <span class="svc-ico" style="--sv:#63C95A">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="m7 14 3-4 3 3 5-6"/></svg>
-        </span>
-        <h3>Product &amp; Operations</h3>
-        <p>Turning scattered ideas into something structured enough to actually ship.</p>
+      <details class="indexRow skillLine" name="portfolio">
+        <summary class="lineTrigger"><span>Product &amp; Operations</span><b aria-hidden="true">+</b></summary>
+        <div class="service-body">
+          <p>Turning scattered ideas into something structured enough to actually ship.</p>
         <span class="svc-proof">3 products across 2 platforms</span>
         <ul class="svc-list">
           <li>Product planning &amp; roadmapping</li>
@@ -3051,14 +2554,13 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
           <li>Launch and content planning</li>
           <li>AI-assisted workflows &amp; short-form content</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass lift panel svc-card reveal">
-        <span class="svc-ico" style="--sv:#2DD4BF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 17-5-5 5-5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg>
-        </span>
-        <h3>Web App Development</h3>
-        <p>The tools and interfaces I build so small teams can operate like bigger ones: dashboards, trackers, and the systems behind them.</p>
+      <details class="indexRow skillLine" name="portfolio">
+        <summary class="lineTrigger"><span>Web App Development</span><b aria-hidden="true">+</b></summary>
+        <div class="service-body">
+          <p>The tools and interfaces I build so small teams can operate like bigger ones: dashboards, trackers, and the systems behind them.</p>
         <span class="svc-proof">STS Studio CRM · Gala Client · this site</span>
         <ul class="svc-list">
           <li>Custom CRM &amp; internal tool builds</li>
@@ -3068,14 +2570,13 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
           <li>Electron desktop applications</li>
           <li>API and AI-assisted feature integration</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass lift panel svc-card reveal">
-        <span class="svc-ico" style="--sv:#5DA9FF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </span>
-        <h3>Community &amp; Discord Management</h3>
-        <p>Keeping online communities active, safe, and organized, from server structure to the events that bring people back.</p>
+      <details class="indexRow skillLine" name="portfolio">
+        <summary class="lineTrigger"><span>Community &amp; Discord Management</span><b aria-hidden="true">+</b></summary>
+        <div class="service-body">
+          <p>Keeping online communities active, safe, and organized, from server structure to the events that bring people back.</p>
         <span class="svc-proof">Years moderating live chat at scale</span>
         <ul class="svc-list">
           <li>Discord server setup &amp; structure</li>
@@ -3085,14 +2586,13 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
           <li>Member engagement &amp; retention</li>
           <li>Announcements &amp; community comms</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
-      <div class="glass lift panel svc-card reveal">
-        <span class="svc-ico" style="--sv:#8B5CF6">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>
-        </span>
-        <h3>Game &amp; 3D Development</h3>
-        <p>What I build daily at STS Studio: large-scale Roblox environments and the systems that run inside them.</p>
+      <details class="indexRow skillLine" name="portfolio">
+        <summary class="lineTrigger"><span>Game &amp; 3D Development</span><b aria-hidden="true">+</b></summary>
+        <div class="service-body">
+          <p>What I build daily at STS Studio: large-scale Roblox environments and the systems that run inside them.</p>
         <span class="svc-proof">Multi-million-triangle maps shipped to Roblox</span>
         <ul class="svc-list">
           <li>Roblox map &amp; environment building</li>
@@ -3102,11 +2602,12 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
           <li>Luau scripting for gameplay systems</li>
           <li>Scene lighting and atmosphere</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
     </div>
 
-    <div class="glass panel avail-card reveal">
+    <div class="panel avail-card">
       <div class="avail-left">
         <span class="avail-dot" aria-hidden="true"></span>
         <div>
@@ -3121,24 +2622,21 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 </section>
 
 <!-- ============ ABOUT / BENTO ============ -->
-<section id="about">
+<section id="about" class="coastChapter">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="idx">04</span>
-      <h2>At a glance</h2>
-    </div>
+    <div class="sec-head"><span class="idx">06</span><h2>About me</h2></div>
 
-    <div class="glass panel about-me reveal" style="margin-bottom:18px;">
-        <span class="plabel">About me</span>
+    <div class="panel about-me" style="margin-bottom:18px;">
+
         <p>I brought in roughly $379K in sales revenue for the company I worked for. On the side, my partner and I run a small game studio. The through-line is the same in both: work out what someone actually wants, then deliver it before they have to ask twice.</p>
         <p>Sales is the work I know best. I learned to read buying behavior, handle objections, and turn one-time buyers into people who came back asking for me by name. STS Studio is what I build outside of that: I lead the environment and technical work on our Roblox world, run the product side of our Minecraft launcher, and hold the partnerships and community around both.</p>
         <p>I work best where commercial instinct meets building things. Close enough to the customer to know what actually matters to them, technical enough to go and make it.</p>
       </div>
 
       </div></section>
-<section id="skills"><div class="wrap">
+<section id="skills" class="coastChapter"><div class="wrap">
  <div class="sec-head"><span class="idx">07</span><h2>Skills &amp; competencies</h2></div>
- <div class="glass panel skills-panel reveal">
+ <div class="panel skills-panel">
         <div class="skill-row">
           <h3 class="cat-title">Sales</h3>
           <div class="skill-tags">
@@ -3183,9 +2681,9 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
       </div>
 
     </div></section>
-<section id="tools">
+<section id="tools" class="coastChapter">
  <div class="wrap">
- <div class="sec-head"><span class="idx">07</span><h2>Tools</h2></div>
+ <div class="sec-head"><span class="idx">08</span><h2>Tools</h2></div>
  <div class="toolSet"><div class="toolGroup"><h3>3D & game development</h3><div class="tools-grid"><a class="tool" href="https://blender.org" target="_blank" rel="noopener">
           <span class="tool-icon">
             <img src="https://www.google.com/s2/favicons?domain=blender.org&sz=128" alt="" loading="lazy" onerror="var f=this.parentNode.querySelector('.tool-fallback');f.style.display='grid';this.style.display='none';">
@@ -3316,63 +2814,72 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
-<section id="work">
+<section id="work" class="coastChapter">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="idx">07</span>
-      <h2>Work experience</h2>
-    </div>
+    <div class="sec-head"><span class="idx">09</span><h2>Experience</h2></div>
 
-    <div class="glass panel work-panel reveal">
-      <div class="work-item">
-        <div>
-          <h3>Operations Manager</h3>
+    <div class="panel work-panel">
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Operations Manager</span><small>2026 – Present</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">YouTube production</div>
           <p class="work-desc">I manage the YouTube upload schedule in Asana. For each video, I check the edit, title and thumbnail together. If the thumbnail promises a moment that’s hard to find in the cut, I flag it before we publish. I also follow up on revisions and move deadlines when a video needs more time.
 </p>
         </div>
-        <div class="when">2026 – Present</div>
-      </div>
-      <div class="work-item">
-        <div>
-          <h3>Manager &amp; Game Developer <span class="role-note">(side venture)</span></h3>
+        </div>
+      </details>
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Manager &amp; Game Developer (side venture)</span><small>2026 – Present</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">STS Studio</div>
           <p class="work-desc">Run the studio alongside my partner outside of full-time work. I lead map and environment development for our Roblox game, modelling in Blender and scripting systems in Roblox Studio, and I manage the product side of Gala Client with three partnered servers and a hosting partner.</p>
         </div>
-        <div class="when">2026 – Present</div>
-      </div>
-      <div class="work-item">
-        <div>
-          <h3>Sales Representative</h3>
+        </div>
+      </details>
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Sales Representative</span><small>2024 – 2026</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">CSO Management</div>
           <p class="work-desc">Carried my own book of customers in a high-volume digital sales environment, closing approximately $379K in attributed sales. Owned each account end to end, from outreach and discovery through objection handling, close, and follow-up, and ran the whole pipeline through CRM to keep every conversation personalized at scale.</p>
         </div>
-        <div class="when">2024 – 2026</div>
-      </div>
-      <div class="work-item">
-        <div>
-          <h3>Encoder</h3>
+        </div>
+      </details>
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Encoder</span><small>2024</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">New Wave Infotech Limited</div>
           <p class="work-desc">Processed and organized records at volume against tight turnaround targets, where accuracy was the whole measure of the job. It is unglamorous work that builds a habit worth having: get it right the first time, because checking it twice costs more than doing it slowly.</p>
         </div>
-        <div class="when">2024</div>
-      </div>
-      <div class="work-item">
-        <div>
-          <h3>Chat Moderator</h3>
+        </div>
+      </details>
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Chat Moderator</span><small>2021 – 2023</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">Cloudworkers · Freelance</div>
           <p class="work-desc">Moderated live chat for an international platform across long, high-volume shifts. Held tone and community standards under constant load, judged what needed escalating, and learned how quickly a conversation turns when nobody is steering it.</p>
         </div>
-        <div class="when">2021 – 2023</div>
-      </div>
-      <div class="work-item">
-        <div>
-          <h3>Business Assistant</h3>
+        </div>
+      </details>
+      <details class="indexRow jobLine" name="portfolio">
+        <summary class="lineTrigger"><span>Business Assistant</span><small>2020 – 2021</small><b aria-hidden="true">+</b></summary>
+        <div class="work-item">
+          <div>
+
           <div class="org">Family-owned retail business</div>
           <p class="work-desc">Supported daily operations and front-line customer contact: scheduling, records, order coordination, and walk-in sales.</p>
         </div>
-        <div class="when">2020 – 2021</div>
-      </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -3380,7 +2887,7 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 <!-- ============ LANGUAGES ============ -->
 <section id="languages">
   <div class="wrap">
-    <div class="glass lift panel lang-panel reveal">
+    <div class="panel lang-panel">
       <span class="plabel">Languages</span>
       <div class="lang-inner">
         <div class="lang-row">
@@ -3399,7 +2906,7 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 <!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="wrap">
-    <div class="glass contact-card reveal">
+    <div class="contact-card">
       <div class="eyebrow" style="margin-bottom:16px;">Open to opportunities</div>
       <h2>Let's work <em>together.</em></h2>
       <p>Send a message and I'll get back to you within a day.</p>
@@ -3460,17 +2967,6 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 
 <script>
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  // reveal on scroll (falls back to showing everything if unsupported)
-  if (window.IntersectionObserver) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.01 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-  }
 </script>
 <script>
   (function () {
@@ -3582,8 +3078,8 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
       var f = document.getElementById('crmFrame');
       if (f && !f.dataset.loaded) { f.srcdoc = getCrmHtml(); f.dataset.loaded = '1'; }
     }
-    var crmToggle = document.querySelector('[aria-controls="crmWrap"]');
-    if (crmToggle) crmToggle.addEventListener('click', loadCrmFrame);
+    var crmRow = document.getElementById('crmWrap').closest('details');
+    crmRow.addEventListener('toggle', function () { if (crmRow.open) loadCrmFrame(); });
     var fsBtn = document.getElementById('crmFullscreen');
     if (fsBtn) fsBtn.addEventListener('click', function () {
       if (!crmBlobUrl) crmBlobUrl = URL.createObjectURL(new Blob([getCrmHtml()], { type: 'text/html' }));
@@ -3620,7 +3116,7 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
     })();
 
 
-    
+
 /* ---- BreezeMC case study: screenshot gallery ---- */
     (function () {
       var track = document.getElementById('bzTrack');
@@ -3732,21 +3228,11 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
         strip.appendChild(hint);
       }
 
-      
+
 
 
       buildStrip('breezeShots', '#bzTrack .ui-slide img', ['Spawn \u00b7 the spawn city, where players can preview ranks before they buy.', 'Duels \u00b7 the Duels NPC, set in the middle of the spawn build.', 'Lifesteal \u00b7 the BreezeMC page on stsstudio.org, with the live player count and server address.', 'Community \u00b7 forum categories for news, Lifesteal, suggestions and general chat.', 'Store \u00b7 ranks, crate keys and MineGems, delivered in game.'], ['Spawn', 'Duels', 'Lifesteal', 'Community', 'Store'], 'BreezeMC · click any screenshot to enlarge', 'screenshot');
     })();
-
-    document.querySelectorAll('.demo-toggle').forEach(function (toggle) {
-      var wrap = document.getElementById(toggle.getAttribute('aria-controls'));
-      if (!wrap) return;
-      toggle.addEventListener('click', function () {
-        var open = wrap.classList.toggle('open');
-        toggle.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
 
     render();
   })();
@@ -3755,7 +3241,7 @@ body.cinema>section.coastChapter{background:linear-gradient(90deg,transparent 21
 <script src="./assets/three.min.js?v=coast8"></script>
 <script src="./assets/pets.js?v=coast8"></script>
 <script src="./assets/coast.js?v=coast8"></script>
-<script src="./assets/navigation.js?v=coast8" onerror="showCoastStill()"></script><script>if(document.body.classList.contains("starting")&&!document.getElementById("gl"))showCoastStill()</script>
+<script src="./assets/navigation.js?v=coast9" onerror="showCoastStill()"></script><script>if(document.body.classList.contains("starting")&&!document.getElementById("gl"))showCoastStill()</script>
 
 
 
