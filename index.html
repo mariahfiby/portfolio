@@ -1048,8 +1048,10 @@ body #tools .toolGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:13px
 body #tools .toolGroup h3{font:400 clamp(18px,1.55vw,25px)/1.22 Georgia,serif;letter-spacing:-.018em;color:#ffec9d;text-shadow:0 1px 10px #060912}
 body #tools .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
 body #tools a.tool{display:flex;align-items:center;flex-direction:row;gap:8px;min-height:44px;padding:3px 0;line-height:1.3;text-align:left;color:#fff;text-decoration:none;border-radius:7px}
-body #tools .tool-icon{display:grid;place-items:center;border-radius:7px;overflow:hidden;width:28px;height:28px;flex:none;background:#fff;box-shadow:0 1px 8px #0005}
-body #tools .tool-icon img{width:22px;height:22px;object-fit:contain}
+/* Preserve contrast for transparent brand marks when a dark theme recolors CSS backgrounds. */
+body #tools .tool-icon{display:grid;place-items:center;border-radius:7px;overflow:hidden;width:28px;height:28px;flex:none;background:#fff;box-shadow:0 1px 8px #0005;color-scheme:only light;forced-color-adjust:none;isolation:isolate;border:0}
+body #tools .tool-icon::before{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='white'/%3E%3C/svg%3E");position:absolute;inset:0;line-height:0;pointer-events:none}
+body #tools .tool-icon img{position:relative;width:22px;height:22px;object-fit:contain;filter:none!important;mix-blend-mode:normal}
 body #tools .tool-name{color:inherit;font:400 14px/1.3 Arial,sans-serif;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
 body #tools a.tool:is(:focus-visible,:hover){color:#fff59d}
 body #tools a.tool{scroll-margin-block:90px}
