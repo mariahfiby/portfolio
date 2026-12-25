@@ -249,7 +249,7 @@ document.body.append(q('.sound'));
  paint(false);loadSong();if(!muted)start()
 })()
 ;
-const items=[['Drama Queen','Character animation · 3D pets'],['Roblox Game','Environment design · In development','csStudioWrap'],['Gala Client','Minecraft · Java & Bedrock','csGalaWrap'],['BreezeMC','Community operations · Minecraft','csBreezeWrap']]
+const items=[['3D Animation','Character design · 21 pets'],['Roblox Game','Environment design · In development','csStudioWrap'],['Gala Client','Minecraft · Java & Bedrock','csGalaWrap'],['BreezeMC','Community operations · Minecraft','csBreezeWrap']]
 let i=0,move=0
 const moves=['Diva','Runway','Soar']
 function dance(){
@@ -330,7 +330,7 @@ if(model){
   const restore=()=>{
    if(interacted||location.hash.slice(1)!==jumpTo)return
    if(jumpTo==='stats')scrollTo({top:shore.offsetHeight*4.83*.205,behavior:'instant'})
-   else if(jumpTo==='contact')scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})
+   else if(jumpTo==='contact')q('#contact').scrollIntoView({block:'start',behavior:'instant'})
    else document.getElementById(jumpTo)?.scrollIntoView({block:'start',behavior:'instant'})
   }
   restore()
